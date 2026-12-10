@@ -1,37 +1,99 @@
-STEP 3 — REMEDIATION PLANNING
+Step 4 – Implementation: Shared Release Decision & Export Consistency
 
-Using the completed Step 2 Technical Verification Report, prepare a detailed implementation plan for all confirmed technical findings.
+You have completed Step 3 – Remediation Plan.
 
-IMPORTANT: This step is planning only. Do not modify any source files.
+Now begin implementing the highest-priority remediation identified in the plan.
 
-Tasks:
+Objective
 
-1. Revisit all confirmed findings TV-01 through TV-09.
-2. Identify the exact Python files, classes, methods, and code locations requiring changes.
-3. Distinguish root causes from symptoms.
-4. Group related fixes to avoid duplicate implementation.
-5. Prioritize fixes into P0, P1, and P2.
-6. Identify dependencies between fixes.
-7. Define acceptance criteria for every fix.
-8. Design regression test cases for each fix.
-9. Identify existing tests that can be extended and new tests that must be created.
-10. Identify any changes requiring Guidewire PolicyCenter environment access.
+Fix TV-02 (P0 – Export Consistency) by introducing one shared release decision across:
 
-Create the following deliverables:
+- Directory export
+- ZIP bundle creation
+- Individual artifact downloads
+- Deployment/browser delivery
 
-- Remediation matrix.
-- File-by-file change plan.
-- Dependency graph.
-- Regression test plan.
-- Implementation sequence.
-- Rollback strategy.
-- Risk assessment.
+All routes must evaluate the same current workspace identity, saved evidence revision, requirement identity, and exact artifact bytes.
 
-For every proposed change, include:
-Finding ID | Root cause | File | Function | Proposed change | Tests | Acceptance criteria.
+Implementation instructions
 
-Do not invent file paths or function names. Inspect the actual repository.
+1. Inspect before modifying
 
-At the end, recommend the safest first implementation task.
+- Re-read the relevant source files.
+- Inspect existing implementations of:
+  - "ValidationResult.files()"
+  - "ArtifactBundleService.export()"
+  - "ExportService.prepare_package()"
+  - "export()"
+  - "ZipBundleService.create()"
+  - "require_validated()"
+- Understand existing call flows and tests.
+- Identify the smallest safe implementation.
 
-Wait for my approval before making any changes.
+2. Implement shared release decision
+
+- Introduce a single release eligibility decision.
+- Bind it to the current workspace identity and saved evidence revision.
+- Verify requirement identity and artifact byte hashes.
+- Reject stale or superseded evidence.
+- Ensure all export routes use this shared decision.
+- Preserve existing diagnostic reports.
+
+3. Preserve existing functionality
+
+- Do not change GOSU generation.
+- Do not change validation scoring or the knowledge store.
+- Preserve existing ZIP membership and manifest integrity checks.
+- Previously downloaded artifacts must remain identifiable by their original revision.
+- Do not break existing export behavior unnecessarily.
+
+4. Testing
+
+Add or extend tests covering:
+
+- Directory export.
+- ZIP export.
+- Individual downloads.
+- Multiple sessions.
+- Evidence revision changes.
+- Stale artifact rejection.
+- Previously downloaded artifact identification.
+- Consistency across all release routes.
+
+5. Regression validation
+
+Run the relevant existing and newly added tests.
+
+Check that:
+
+- Current PASS artifacts remain downloadable.
+- WARNING artifacts follow existing export policy.
+- FAIL artifacts are rejected.
+- Superseded artifacts cannot be downloaded through another route.
+- All routes produce consistent release decisions.
+
+Constraints
+
+- Work only on TV-02 in this implementation phase.
+- Do not implement TV-01 through TV-09 together.
+- Do not refactor unrelated modules.
+- Do not silently modify existing business rules.
+- Preserve backward compatibility wherever possible.
+- If a required assumption is unclear, stop and explain it rather than inventing behavior.
+
+Final deliverable
+
+Provide:
+
+1. Files modified.
+2. Root cause addressed.
+3. Implementation details.
+4. Tests added or modified.
+5. Test execution results.
+6. Remaining risks.
+7. Any PolicyCenter access requirements.
+8. Git diff summary.
+
+Do not claim tests passed unless they were actually executed.
+
+Begin with repository inspection, then implement the smallest complete TV-02 fix.
