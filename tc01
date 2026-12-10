@@ -1,0 +1,28 @@
+Analyze the failed validation report for Test Case 1: Renewal Offer Expiry Batch.
+
+Current validation score: 69/100
+Overall status: FAIL
+Risk: HIGH
+
+Investigate the existing project codebase and identify why these validations failed:
+
+1. Business Capability Validation – missing saved renewal capability evidence.
+2. Class Validation – generated class does not match verified learned implementation.
+3. Logger Validation – executable logger calls not verified.
+4. Transaction Validation – executable transaction calls not verified.
+5. Query Validation – executable query calls not verified.
+6. Execution Flow Validation – generated method bodies could not be compared.
+7. Scheduler Validation – missing schedule definition linked to approved TypeCode.
+8. HLD/LLD Validation – unresolved TBD markers.
+
+Requirements:
+
+- Inspect the existing validation logic and artifact generation pipeline.
+- Trace each failed check to its exact source file and function.
+- Determine whether the problem is in generation, evidence discovery, or validation.
+- Do not bypass, weaken, or disable validation checks.
+- Do not hardcode a passing score.
+- Do not fabricate Guidewire APIs or implementation evidence.
+- Preserve existing project architecture.
+
+First provide a root-cause analysis with file paths and recommended fixes. Do not modify files until the analysis is complete.
