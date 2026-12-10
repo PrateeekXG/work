@@ -1,16 +1,135 @@
-Approved to proceed with the implementation of R-01 and R-02.
+Independent Post-Implementation Audit — R-01 & R-02
 
-Please follow the proposed implementation plan with these conditions:
+Act as an independent Senior Python Architect and QA Engineer.
 
-1. Implement the SQLite publication ledger and immutable revision snapshots first.
-2. Ensure every evidence writer and reader uses the shared publication coordinator.
-3. Implement rollback as a new revision, never reactivating an old revision ID.
-4. Explicitly handle crash recovery, concurrent processes, filesystem publication failures, and browser delivery failures.
-5. Preserve existing Gosu/XML generation, validation scoring, diagnostics, report formats, and backward compatibility.
-6. Add dedicated concurrency, rollback, migration, and two-session browser regression tests.
-7. Do not remove or overwrite historical artifacts.
-8. Run the complete existing and new regression suites and provide a before/after summary.
+The R-01 and R-02 publication-boundary implementation has been completed in BatchProcessAgent.
 
-Work incrementally. After implementation, provide the complete changed-file list, test results, unresolved risks, and remaining verification gaps.
+Your task is to independently audit the implementation. Do not assume the implementation is correct just because the previous regression suite passed.
 
-Do not claim R-01 and R-02 resolved until the acceptance tests pass. Do not deploy to production without separate approval.
+1. Audit scope
+
+Inspect the complete Git diff and relevant source files, especially:
+
+- publication_store.py
+- release_service.py
+- artifact_bundle_service.py
+- zip_bundle_service.py
+- export_service.py
+- validation_service.py
+- knowledge_builder.py
+- project_intelligence_service.py
+- scheduler_evidence.py
+- All modified UI and download routes
+- All related test files
+
+2. Critical invariants to verify
+
+A. Evidence publication:
+
+- Every successful evidence update receives a new immutable revision ID.
+- Stale writers cannot overwrite newer evidence.
+- Concurrent publishers cannot activate over the same starting revision.
+- Snapshot contents remain consistent.
+
+B. Rollback:
+
+- Rollback always creates a new revision ID.
+- Historical revisions remain immutable.
+- Original release IDs remain historical.
+- A → B → A must not reactivate the original A release.
+
+C. Artifact delivery:
+
+- Directory exports, ZIP exports, individual downloads and standalone LLD exports use the same publication boundary.
+- Evidence cannot change between final freshness verification and artifact publication.
+- Stale prepared artifacts cannot be delivered.
+- Browser sessions cannot enqueue outdated deployment bytes.
+
+D. Recovery:
+
+- Interrupted transactions leave the previous active revision intact.
+- Staging failures do not publish partial artifacts.
+- Restart and database recovery preserve publication history.
+- No silent fallback to an older content-only release mechanism.
+
+3. Security and concurrency audit
+
+Inspect for:
+
+- SQLite transaction correctness.
+- BEGIN IMMEDIATE usage.
+- Lock acquisition and release.
+- Cross-process race conditions.
+- TOCTOU vulnerabilities.
+- File replacement atomicity.
+- Temporary-file cleanup.
+- Deadlocks and excessive lock duration.
+- Path traversal and unsafe filesystem operations.
+
+4. Test independently
+
+Run the existing regression suite.
+
+Add or run targeted tests for:
+
+- Two concurrent evidence publishers.
+- Evidence update versus ZIP export.
+- Evidence update versus directory export.
+- Rollback followed by application restart.
+- Interrupted publication.
+- Two authenticated browser sessions.
+- Stale browser download rejection.
+- Duplicate ZIP creation and reuse.
+- Recovery from an old database backup.
+
+Do not use timing-based sleeps as the primary synchronization mechanism. Use barriers or controlled hooks.
+
+5. Renewal regression
+
+Investigate RenewalPolicyChangeBatch, previously reporting 55/100 FAIL.
+
+Determine whether:
+
+- The failure is pre-existing.
+- The new publication implementation changed its result.
+- Any diagnostics or historical outputs were lost.
+
+Do not modify business rules just to make this test pass.
+
+6. Compatibility
+
+Verify:
+
+- Existing GOSU and XML generation.
+- HLD and LLD outputs.
+- Validation scoring.
+- Diagnostic downloads.
+- Historical release readability.
+- Existing JSON schemas and output paths.
+
+7. Deliverables
+
+Produce an audit report containing:
+
+1. Executive verdict: PASS / PASS WITH RISKS / FAIL.
+2. Critical, high, medium and low findings.
+3. Exact file paths and line references.
+4. Evidence supporting each finding.
+5. Tests executed and actual results.
+6. Missing test coverage.
+7. Recommended fixes in priority order.
+8. Whether the implementation is safe to commit.
+9. Whether it is safe for staging.
+10. Whether it is safe for production.
+
+STRICT RULES
+
+- Audit first; do not modify source files.
+- Do not automatically fix issues.
+- Do not delete or overwrite existing evidence.
+- Do not change business logic.
+- Do not deploy anything.
+- Clearly distinguish verified facts from assumptions.
+- If a test cannot be executed, explain why.
+
+Wait for explicit approval before making any code changes.
