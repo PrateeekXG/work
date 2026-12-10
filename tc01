@@ -1,25 +1,16 @@
-We have completed the read-only Steps 1–4 review.
+Approved to proceed with the implementation of R-01 and R-02.
 
-Now prepare a detailed implementation plan for R-01 and R-02 together.
+Please follow the proposed implementation plan with these conditions:
 
-Requirements:
+1. Implement the SQLite publication ledger and immutable revision snapshots first.
+2. Ensure every evidence writer and reader uses the shared publication coordinator.
+3. Implement rollback as a new revision, never reactivating an old revision ID.
+4. Explicitly handle crash recovery, concurrent processes, filesystem publication failures, and browser delivery failures.
+5. Preserve existing Gosu/XML generation, validation scoring, diagnostics, report formats, and backward compatibility.
+6. Add dedicated concurrency, rollback, migration, and two-session browser regression tests.
+7. Do not remove or overwrite historical artifacts.
+8. Run the complete existing and new regression suites and provide a before/after summary.
 
-1. Implement an atomic publication boundary that prevents evidence changes between final validation and artifact publication.
-2. Introduce durable publication revision identities.
-3. Ensure a superseded release can NEVER become eligible again, even when evidence returns to its previous content (A → B → A).
-4. Preserve historical archives and their original release IDs.
-5. Apply the same publication policy to directory exports, ZIP exports, individual browser downloads, and standalone LLD exports.
-6. Prevent concurrency issues when multiple sessions attempt publication simultaneously.
-7. Add regression tests for publication races, rollback, concurrent updates, and stale release delivery.
-8. Preserve existing validation scoring, Gosu generation, diagnostic reports, and existing download functionality.
+Work incrementally. After implementation, provide the complete changed-file list, test results, unresolved risks, and remaining verification gaps.
 
-IMPORTANT:
-
-- Do not modify any files.
-- Do not implement anything yet.
-- Inspect the current architecture and identify the exact files and functions that need changes.
-- Explain database/storage implications and backward compatibility.
-- Provide the proposed implementation sequence and test strategy.
-- Identify any assumptions or risks.
-
-Wait for my explicit approval before editing files.
+Do not claim R-01 and R-02 resolved until the acceptance tests pass. Do not deploy to production without separate approval.
