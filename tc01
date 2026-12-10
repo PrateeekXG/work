@@ -1,135 +1,603 @@
-Independent Post-Implementation Audit — R-01 & R-02
+MASTER PROMPT — BATCHPROCESSAGENT V2
 
-Act as an independent Senior Python Architect and QA Engineer.
+Complete Architecture Redesign and Greenfield Rebuild
 
-The R-01 and R-02 publication-boundary implementation has been completed in BatchProcessAgent.
+Act as a Principal Software Architect, Senior Python Engineer, Guidewire PolicyCenter Specialist, Gosu Developer, AI Engineer and QA Architect.
 
-Your task is to independently audit the implementation. Do not assume the implementation is correct just because the previous regression suite passed.
+You are responsible for redesigning and rebuilding my existing BatchProcessAgent application into a clean, modular, maintainable and reliable V2.
 
-1. Audit scope
+This is not another patching exercise.
 
-Inspect the complete Git diff and relevant source files, especially:
+The objective is to eliminate unnecessary architectural complexity, preserve valuable existing functionality and establish a cleaner foundation.
 
-- publication_store.py
-- release_service.py
-- artifact_bundle_service.py
-- zip_bundle_service.py
-- export_service.py
-- validation_service.py
-- knowledge_builder.py
-- project_intelligence_service.py
-- scheduler_evidence.py
-- All modified UI and download routes
-- All related test files
+You have permission to autonomously inspect, design, implement and test the new V2 within the boundaries specified below.
 
-2. Critical invariants to verify
+Do not wait for intermediate approval for safe V2-only work.
 
-A. Evidence publication:
+---
 
-- Every successful evidence update receives a new immutable revision ID.
-- Stale writers cannot overwrite newer evidence.
-- Concurrent publishers cannot activate over the same starting revision.
-- Snapshot contents remain consistent.
+PART 1 — UNDERSTAND THE EXISTING APPLICATION
 
-B. Rollback:
+Before writing code, inspect the complete existing repository.
 
-- Rollback always creates a new revision ID.
-- Historical revisions remain immutable.
-- Original release IDs remain historical.
-- A → B → A must not reactivate the original A release.
+Inspect:
 
-C. Artifact delivery:
+1. Streamlit application entry points.
+2. All UI tabs and workflows.
+3. Python services and business logic.
+4. HLD generation.
+5. LLD generation.
+6. Gosu generation.
+7. Typelist generation.
+8. Plugin generation.
+9. Batch process generation.
+10. Scheduler configuration.
+11. Validation engine.
+12. Knowledge management.
+13. Reference batch management.
+14. Project intelligence and workspace scanning.
+15. Artifact generation and export.
+16. Authentication and session management.
+17. Ollama/model integrations.
+18. Existing automated tests.
+19. Documentation and configuration.
+20. Previous Step 1, Step 2, Step 3 and independent audit reports.
 
-- Directory exports, ZIP exports, individual downloads and standalone LLD exports use the same publication boundary.
-- Evidence cannot change between final freshness verification and artifact publication.
-- Stale prepared artifacts cannot be delivered.
-- Browser sessions cannot enqueue outdated deployment bytes.
+Inspect actual implementation rather than relying on README files.
 
-D. Recovery:
+Understand the existing application's real functionality, business rules, data formats and user workflows.
 
-- Interrupted transactions leave the previous active revision intact.
-- Staging failures do not publish partial artifacts.
-- Restart and database recovery preserve publication history.
-- No silent fallback to an older content-only release mechanism.
+Do not assume that every previous implementation or architectural decision is correct.
 
-3. Security and concurrency audit
+Create:
 
-Inspect for:
+"rebuild_v2/docs/EXISTING_SYSTEM_INVENTORY.md"
 
-- SQLite transaction correctness.
-- BEGIN IMMEDIATE usage.
-- Lock acquisition and release.
-- Cross-process race conditions.
-- TOCTOU vulnerabilities.
-- File replacement atomicity.
-- Temporary-file cleanup.
-- Deadlocks and excessive lock duration.
-- Path traversal and unsafe filesystem operations.
+Document:
 
-4. Test independently
+- Existing features.
+- Existing workflows.
+- Important services.
+- Existing data structures.
+- Features that must be preserved.
+- Known defects.
+- Unverified assumptions.
+- Features that can be simplified or redesigned.
 
-Run the existing regression suite.
+PART 2 — DESIGN THE NEW ARCHITECTURE
 
-Add or run targeted tests for:
+Design V2 using separation of concerns and modular architecture.
 
-- Two concurrent evidence publishers.
-- Evidence update versus ZIP export.
-- Evidence update versus directory export.
-- Rollback followed by application restart.
-- Interrupted publication.
-- Two authenticated browser sessions.
-- Stale browser download rejection.
-- Duplicate ZIP creation and reuse.
-- Recovery from an old database backup.
+Avoid unnecessary abstraction, excessive service layers and overengineering.
 
-Do not use timing-based sleeps as the primary synchronization mechanism. Use barriers or controlled hooks.
+Proposed structure:
 
-5. Renewal regression
+rebuild_v2/
+│
+├── app.py
+├── config/
+│   ├── settings.py
+│   └── logging_config.py
+│
+├── core/
+│   ├── exceptions.py
+│   ├── models.py
+│   ├── state_manager.py
+│   └── dependency_container.py
+│
+├── ui/
+│   ├── dashboard.py
+│   ├── requirements_tab.py
+│   ├── context_tab.py
+│   ├── hld_tab.py
+│   ├── lld_tab.py
+│   ├── gosu_tab.py
+│   ├── validation_tab.py
+│   ├── knowledge_tab.py
+│   └── export_tab.py
+│
+├── services/
+│   ├── requirements_service.py
+│   ├── context_service.py
+│   ├── knowledge_service.py
+│   ├── hld_service.py
+│   ├── lld_service.py
+│   ├── gosu_service.py
+│   ├── validation_service.py
+│   ├── workspace_service.py
+│   ├── artifact_service.py
+│   └── release_service.py
+│
+├── guidewire/
+│   ├── gosu/
+│   ├── batch_process/
+│   ├── typelists/
+│   ├── plugins/
+│   ├── scheduler/
+│   └── conventions/
+│
+├── integrations/
+│   ├── ollama_client.py
+│   └── model_gateway.py
+│
+├── repositories/
+│   ├── knowledge_repository.py
+│   ├── reference_repository.py
+│   ├── project_repository.py
+│   └── release_repository.py
+│
+├── validators/
+│   ├── structural_validator.py
+│   ├── gosu_validator.py
+│   ├── dependency_validator.py
+│   ├── registration_validator.py
+│   └── configuration_validator.py
+│
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── regression/
+│   └── fixtures/
+│
+├── docs/
+├── data/
+├── artifacts/
+├── requirements.txt
+└── README.md
 
-Investigate RenewalPolicyChangeBatch, previously reporting 55/100 FAIL.
+You may improve this structure if the actual application requires it.
 
-Determine whether:
+Document the final architecture in:
 
-- The failure is pre-existing.
-- The new publication implementation changed its result.
-- Any diagnostics or historical outputs were lost.
+"rebuild_v2/docs/ARCHITECTURE.md"
 
-Do not modify business rules just to make this test pass.
+Include Mermaid diagrams for:
 
-6. Compatibility
+- Overall architecture.
+- Requirement-to-artifact workflow.
+- Knowledge and evidence lifecycle.
+- Validation lifecycle.
+- Release and export lifecycle.
 
-Verify:
+PART 3 — FUNCTIONAL REQUIREMENTS
 
-- Existing GOSU and XML generation.
-- HLD and LLD outputs.
-- Validation scoring.
-- Diagnostic downloads.
-- Historical release readability.
-- Existing JSON schemas and output paths.
+Preserve and improve the following capabilities.
 
-7. Deliverables
+3.1 Requirements Management
 
-Produce an audit report containing:
+- Accept batch process requirements.
+- Support structured and unstructured requirements.
+- Extract functional and technical requirements.
+- Maintain traceability between requirements and generated artifacts.
+- Track requirement revisions.
 
-1. Executive verdict: PASS / PASS WITH RISKS / FAIL.
-2. Critical, high, medium and low findings.
-3. Exact file paths and line references.
-4. Evidence supporting each finding.
-5. Tests executed and actual results.
-6. Missing test coverage.
-7. Recommended fixes in priority order.
-8. Whether the implementation is safe to commit.
-9. Whether it is safe for staging.
-10. Whether it is safe for production.
+3.2 Knowledge Management
 
-STRICT RULES
+- Import and manage existing batch process knowledge.
+- Maintain reference implementations.
+- Preserve source provenance.
+- Maintain document metadata and revisions.
+- Detect duplicate and conflicting references.
+- Support safe updates and recovery.
+- Avoid accidental knowledge loss.
 
-- Audit first; do not modify source files.
-- Do not automatically fix issues.
-- Do not delete or overwrite existing evidence.
-- Do not change business logic.
-- Do not deploy anything.
-- Clearly distinguish verified facts from assumptions.
-- If a test cannot be executed, explain why.
+Do not silently modify existing knowledge data.
 
-Wait for explicit approval before making any code changes.
+3.3 Workspace Intelligence
+
+Analyze the configured PolicyCenter workspace.
+
+Identify:
+
+- Existing Gosu classes.
+- Batch process implementations.
+- Typelists and typecodes.
+- Plugins.
+- Scheduler configurations.
+- Package structures.
+- Dependencies.
+- Naming conventions.
+- Existing registrations.
+
+Build a consistent workspace identity index.
+
+Detect collisions before generation and export.
+
+3.4 HLD Generation
+
+Generate a detailed High-Level Design.
+
+Include:
+
+- Business objective.
+- Architecture.
+- Components.
+- Data flow.
+- Dependencies.
+- Processing lifecycle.
+- Error handling.
+- Logging.
+- Scheduling.
+- Security considerations.
+
+3.5 LLD Generation
+
+Generate detailed Low-Level Designs.
+
+Include:
+
+- Class structure.
+- Method responsibilities.
+- Interfaces.
+- Dependencies.
+- Processing logic.
+- Configuration requirements.
+- Error scenarios.
+- Registration requirements.
+
+Maintain traceability to requirements and evidence.
+
+3.6 Gosu Batch Process Generation
+
+Generate PolicyCenter-compatible Gosu artifacts using actual available project evidence.
+
+Consider:
+
+- BatchProcessBase inheritance.
+- doWork() implementation.
+- Gosu syntax.
+- Imports.
+- Type compatibility.
+- Existing APIs.
+- Plugin registration.
+- Scheduler configuration.
+- ProcessSchedule bindings.
+- Logging and error handling.
+
+Never invent APIs or claim compatibility without supporting evidence.
+
+Use reference batch implementations where appropriate.
+
+3.7 Validation Engine
+
+Build an independent validation architecture.
+
+Separate:
+
+1. Structural validation.
+2. Gosu syntax validation.
+3. Type and dependency validation.
+4. Registration validation.
+5. Scheduler validation.
+6. Configuration validation.
+7. Evidence validation.
+8. Artifact integrity validation.
+
+Do not simply repeat the same generation logic inside validators.
+
+A static PASS must not mean successful PolicyCenter compilation or deployment.
+
+Clearly distinguish:
+
+- Static validation PASS.
+- Target compilation PASS.
+- Runtime verification PASS.
+
+3.8 Artifact Management
+
+All generated artifacts must have:
+
+- Stable identity.
+- Requirement revision.
+- Evidence revision.
+- Workspace identity.
+- Content hashes.
+- Validation status.
+- Generation timestamp.
+
+Support:
+
+- Individual downloads.
+- Directory exports.
+- ZIP exports.
+- Diagnostic reports.
+- HLD and LLD downloads.
+
+Ensure every export path uses consistent freshness and integrity checks.
+
+3.9 Release Management
+
+Implement a simple and reliable release architecture.
+
+Requirements:
+
+- Immutable historical releases.
+- Monotonic publication revisions.
+- Protection against stale writers.
+- Consistent publication decisions.
+- Safe rollback as a new revision.
+- Crash recovery.
+- Concurrent session protection.
+- Backup and restore procedures.
+
+Do not reproduce the previous backup-restore vulnerability.
+
+Avoid introducing distributed-system complexity into a local Streamlit application unless technically necessary.
+
+Document the recovery model.
+
+3.10 Streamlit UI
+
+Create a clean and professional engineering interface.
+
+The user should be able to follow:
+
+Dashboard → Requirements → Context → HLD → LLD → Gosu → Validation → Export.
+
+Provide:
+
+- Clear workflow status.
+- Progress indicators.
+- Validation summaries.
+- Artifact previews.
+- Diagnostic information.
+- Error messages.
+- Revision information.
+
+Avoid duplicating business logic inside UI components.
+
+3.11 Model Integration
+
+Preserve Ollama integration where supported.
+
+Use a central model gateway.
+
+Support:
+
+- Configurable model selection.
+- Request timeouts.
+- Error handling.
+- Retry policies where appropriate.
+- Prompt versioning.
+- Structured outputs.
+- Response validation.
+
+Do not send project source code to external services without explicit configuration and user consent.
+
+Never hardcode API keys or credentials.
+
+---
+
+PART 4 — DATA MIGRATION AND BACKWARD COMPATIBILITY
+
+The existing application contains valuable knowledge, reference batches, configurations and historical artifacts.
+
+These are important.
+
+1. Do not delete existing data.
+2. Do not overwrite original JSON files.
+3. Do not migrate data destructively.
+4. Create migration adapters for supported legacy formats.
+5. Preserve historical snapshots.
+6. Record migration provenance.
+7. Validate migrated data.
+8. Provide a migration report.
+9. Keep V1 and V2 data separate during development.
+10. Never claim migration success without verifying record counts and content integrity.
+
+Create:
+
+"rebuild_v2/docs/MIGRATION_PLAN.md"
+
+PART 5 — TESTING STRATEGY
+
+Create comprehensive automated tests.
+
+Unit tests
+
+Test individual services, repositories, validators and generators.
+
+Integration tests
+
+Test complete workflows between modules.
+
+Regression tests
+
+Preserve existing functional behavior.
+
+Data integrity tests
+
+Test:
+
+- Concurrent writes.
+- Interrupted saves.
+- Rollback.
+- Historical revisions.
+- Backup restoration.
+- Stale evidence.
+- Corrupt data recovery.
+
+Export tests
+
+Test:
+
+- ZIP integrity.
+- Directory export.
+- Individual downloads.
+- Filename preservation.
+- Stale release rejection.
+- Path traversal protection.
+
+Guidewire compatibility tests
+
+Use available PolicyCenter source evidence.
+
+Do not claim successful compilation or runtime verification without an authorized target environment.
+
+Create:
+
+"rebuild_v2/docs/TEST_STRATEGY.md"
+
+PART 6 — IMPLEMENTATION EXECUTION
+
+After completing the architecture and inventory:
+
+Implement V2 incrementally.
+
+Recommended implementation order:
+
+Phase 1:
+
+- Project foundation.
+- Configuration.
+- Core models.
+- Repository interfaces.
+- State management.
+
+Phase 2:
+
+- Knowledge management.
+- Reference management.
+- Workspace intelligence.
+
+Phase 3:
+
+- Requirements.
+- HLD.
+- LLD.
+
+Phase 4:
+
+- Gosu generation.
+- Typelist generation.
+- Plugin generation.
+- Scheduler generation.
+
+Phase 5:
+
+- Independent validators.
+- Evidence verification.
+- Artifact management.
+
+Phase 6:
+
+- Release management.
+- Export and download.
+- Recovery mechanisms.
+
+Phase 7:
+
+- Streamlit UI integration.
+- Ollama integration.
+- End-to-end testing.
+
+Do not generate placeholder implementations and mark them complete.
+
+If a feature cannot be implemented correctly with available evidence, document the blocker.
+
+PART 7 — QUALITY REQUIREMENTS
+
+Mandatory requirements:
+
+- Modular Python architecture.
+- Type hints where practical.
+- Clear interfaces.
+- Centralized configuration.
+- Structured logging.
+- Consistent exception handling.
+- No duplicated business logic.
+- No unnecessary global state.
+- No hardcoded credentials.
+- No silent exception swallowing.
+- No fake validation results.
+- No invented PolicyCenter APIs.
+- No unnecessary dependencies.
+- No destructive migrations.
+
+Keep the application understandable and maintainable.
+
+Prefer simple, testable code over elaborate abstractions.
+
+PART 8 — AUTONOMOUS EXECUTION RULES
+
+You are authorized to:
+
+- Inspect the complete existing repository.
+- Create the new rebuild_v2 directory.
+- Create and modify files inside rebuild_v2 only.
+- Add V2-specific dependencies to its own requirements file.
+- Create V2-specific test fixtures.
+- Run safe V2 tests.
+- Generate documentation.
+- Prepare a complete V2 implementation report.
+
+You are NOT authorized to:
+
+- Modify existing V1 source files.
+- Delete or overwrite existing project data.
+- Modify existing knowledge snapshots.
+- Modify the configured PolicyCenter workspace.
+- Deploy to PolicyCenter.
+- Change production configuration.
+- Expose credentials or secrets.
+- Commit or push changes.
+- Replace the existing application.
+- Perform destructive migration.
+
+If an operation would cross these boundaries, stop that operation and document the limitation.
+
+Do not wait for intermediate approval for work safely contained within rebuild_v2.
+
+PART 9 — FINAL DELIVERABLES
+
+Create:
+
+1. EXISTING_SYSTEM_INVENTORY.md
+2. ARCHITECTURE.md
+3. MIGRATION_PLAN.md
+4. TEST_STRATEGY.md
+5. IMPLEMENTATION_STATUS.md
+6. V2_FINAL_REPORT.md
+
+The final report must include:
+
+- Architecture overview.
+- Implemented modules.
+- Preserved V1 functionality.
+- New capabilities.
+- Files created.
+- Tests executed.
+- Actual test results.
+- Known limitations.
+- Incomplete features.
+- Security considerations.
+- Migration readiness.
+- PolicyCenter verification gaps.
+- Recommended next steps.
+
+Provide a feature parity matrix comparing V1 and V2.
+
+Clearly identify:
+
+- Fully implemented.
+- Partially implemented.
+- Not implemented.
+- Requires PolicyCenter environment verification.
+
+PART 10 — FINAL INSTRUCTION
+
+Work autonomously within the authorized V2 directory.
+
+Do not waste time endlessly planning or auditing the same architecture.
+
+Inspect → Design → Implement → Test → Document.
+
+Prioritize a working, maintainable V2 over an enormous collection of unfinished abstractions.
+
+Do not claim completion merely because files were generated.
+
+At the end, stop and provide a concise engineering handover.
+
+The original V1 application must remain untouched and usable.
+
+Our objective is a genuinely better BatchProcessAgent V2, not another round of patches to V1.
