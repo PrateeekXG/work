@@ -1,13 +1,25 @@
-Do not modify any files yet.
+We have completed the read-only Steps 1–4 review.
 
-Perform a thorough review of all changes made in Steps 1–4.
+Now prepare a detailed implementation plan for R-01 and R-02 together.
 
-1. Identify any incomplete implementations.
-2. Check for regressions in existing functionality.
-3. Verify that approval is enforced before browser downloads send bytes.
-4. Verify that directory and ZIP exports cannot deliver superseded releases.
-5. Verify that validation scoring, Gosu generation, and diagnostic downloads remain unchanged.
-6. Review test coverage and identify missing edge cases.
-7. Check for security and data-integrity issues.
+Requirements:
 
-Do not implement fixes yet. Give me a detailed review with findings categorized as Critical, High, Medium, and Low. Wait for my explicit approval before making further changes.
+1. Implement an atomic publication boundary that prevents evidence changes between final validation and artifact publication.
+2. Introduce durable publication revision identities.
+3. Ensure a superseded release can NEVER become eligible again, even when evidence returns to its previous content (A → B → A).
+4. Preserve historical archives and their original release IDs.
+5. Apply the same publication policy to directory exports, ZIP exports, individual browser downloads, and standalone LLD exports.
+6. Prevent concurrency issues when multiple sessions attempt publication simultaneously.
+7. Add regression tests for publication races, rollback, concurrent updates, and stale release delivery.
+8. Preserve existing validation scoring, Gosu generation, diagnostic reports, and existing download functionality.
+
+IMPORTANT:
+
+- Do not modify any files.
+- Do not implement anything yet.
+- Inspect the current architecture and identify the exact files and functions that need changes.
+- Explain database/storage implications and backward compatibility.
+- Provide the proposed implementation sequence and test strategy.
+- Identify any assumptions or risks.
+
+Wait for my explicit approval before editing files.
