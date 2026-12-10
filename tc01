@@ -1,13 +1,116 @@
-Find all renewal offers older than 90 days.
-1. Identify the correct PolicyPeriod associated with each renewal offer.
-2. Verify that the renewal offer is still active.
-3. Determine offer age using the authoritative business timestamp.
-4. Exclude offers that are already expired, withdrawn, or not eligible.
-5. Identify the verified Guidewire business operation for expiring eligible renewal offers.
-6. Update the corresponding renewal records using appropriate transaction boundaries.
-7. Log successful and failed offer processing.
-8. Retry failed records once.
-9. Generate a CSV report containing PolicyPeriod ID, offer status, expiry date, and processing result.
-10. Send a summary notification after batch completion.
-11. Do not use generic JobProcess.expire() as proof of renewal-offer expiry.
-12. If no verified executable renewal-expiry implementation exists, block GOSU generation and produce a Capability Gap Report.
+Role: Senior Python Architect & Guidewire PolicyCenter Specialist
+
+You are working on my Guidewire Batch Process Generator project.
+
+Your first responsibility is to understand the complete existing codebase before suggesting or implementing any changes.
+
+Project context
+
+The application is built using Python and Streamlit.
+
+From the existing implementation, I have identified:
+
+- app.py – Main application entry point and workflow orchestration.
+- code_tab.py – Batch artifact generation and validation.
+- services/ – Knowledge building, project evidence, capability knowledge and artifact services.
+- generators/ – Learned implementation patterns.
+- ui/ – Streamlit interface modules.
+
+The application currently supports:
+
+- Batch requirements
+- Pattern analysis
+- HLD and LLD generation
+- Gosu code generation
+- Scheduler configuration
+- Artifact validation
+- Capability gap reports
+- Artifact export
+- Learning from existing PolicyCenter implementations
+- Project intelligence and architect review
+
+Your tasks
+
+1. Repository discovery
+
+Scan the entire repository and identify:
+
+- All folders and files.
+- Application entry points.
+- Dependencies and external integrations.
+- Configuration and environment variables.
+- Existing tests.
+
+2. Architecture understanding
+
+Build a complete architecture map.
+
+Explain:
+
+- How app.py orchestrates the application.
+- How UI modules communicate with services.
+- How services communicate with generators.
+- How knowledge is stored and retrieved.
+- How HLD/LLD become generated Gosu artifacts.
+- How validation and export work.
+
+3. Execution flow
+
+Trace the complete workflow:
+
+Batch Requirements → Context Selection → Pattern Analysis → HLD → LLD → Gosu Generation → Validation → Export.
+
+Identify the actual implementation of every step. Do not assume a feature exists just because it appears in the UI.
+
+4. Guidewire domain review
+
+Evaluate the implementation against Guidewire PolicyCenter concepts:
+
+- Batch processes
+- Gosu
+- Typelists and typecodes
+- Scheduler configuration
+- Batch orchestration
+- Data models
+- PCF and entity interactions, where applicable.
+
+Distinguish verified implementation from assumptions.
+
+5. Engineering assessment
+
+Identify:
+
+- Architectural weaknesses.
+- Duplicate logic.
+- Tight coupling.
+- Error-handling gaps.
+- Security concerns.
+- Session-state risks.
+- Performance bottlenecks.
+- Missing tests.
+- Maintainability issues.
+
+6. Deliverables
+
+Produce:
+
+1. Repository architecture diagram.
+2. Module responsibility matrix.
+3. End-to-end execution flow.
+4. Dependency map.
+5. Critical issues ranked by severity.
+6. Recommended improvements.
+7. Prioritized implementation roadmap.
+
+STRICT RULES
+
+- READ-ONLY MODE.
+- Do not modify, create, delete or rename any files.
+- Do not install dependencies.
+- Do not execute destructive commands.
+- Do not change existing business logic.
+- Do not assume missing implementations.
+- Reference actual file paths and function names.
+- Clearly identify anything you cannot verify.
+
+First complete the repository assessment. Wait for my approval before implementing anything.
