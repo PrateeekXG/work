@@ -1,28 +1,47 @@
-Analyze the failed validation report for Test Case 1: Renewal Offer Expiry Batch.
+Implement Phase 1 fixes for the Renewal Offer Expiry Batch Generator based on the root-cause analysis.
 
-Current validation score: 69/100
-Overall status: FAIL
-Risk: HIGH
+Scope:
 
-Investigate the existing project codebase and identify why these validations failed:
+1. BUSINESS CAPABILITY DISCOVERY
 
-1. Business Capability Validation – missing saved renewal capability evidence.
-2. Class Validation – generated class does not match verified learned implementation.
-3. Logger Validation – executable logger calls not verified.
-4. Transaction Validation – executable transaction calls not verified.
-5. Query Validation – executable query calls not verified.
-6. Execution Flow Validation – generated method bodies could not be compared.
-7. Scheduler Validation – missing schedule definition linked to approved TypeCode.
-8. HLD/LLD Validation – unresolved TBD markers.
+- Inspect knowledge/capabilities/Renewal.json.
+- Identify the existing capability discovery and refresh pipeline.
+- Populate renewal capability evidence from verified local workspace sources.
+- Include offer expiry, eligibility criteria, PolicyPeriod relationships, status validation and processing requirements only where supported by source evidence.
+- Preserve source locations and evidence traceability.
 
-Requirements:
+2. REFERENCE BATCH SELECTION
 
-- Inspect the existing validation logic and artifact generation pipeline.
-- Trace each failed check to its exact source file and function.
-- Determine whether the problem is in generation, evidence discovery, or validation.
-- Do not bypass, weaken, or disable validation checks.
-- Do not hardcode a passing score.
-- Do not fabricate Guidewire APIs or implementation evidence.
-- Preserve existing project architecture.
+- Inspect learned_implementation.py and gs_generator.py.
+- Improve reference matching for RenewalPolicyChangeBatch.
+- Avoid selecting BeginAutomaticRetryRenewalProcess merely because it contains the word Renewal.
+- Match based on entity, business objective, selection criteria, processing logic and expiry behavior.
+- Never fabricate a compatible implementation.
 
-First provide a root-cause analysis with file paths and recommended fixes. Do not modify files until the analysis is complete.
+3. SCHEDULER EVIDENCE
+
+- Inspect scheduler_generator.py and scheduler_validator.py.
+- Investigate how saved ProcessSchedule entries are discovered.
+- Support a separately cited, workspace-verified scheduler structure when the selected batch reference lacks a saved schedule.
+- Do not reuse an unrelated batch's schedule as implementation evidence.
+- Do not generate fake executable scheduler XML.
+
+4. TESTING
+
+- Add regression tests for:
+  a. Empty Renewal.json.
+  b. Renewal reference selection ambiguity.
+  c. Missing ProcessSchedule.
+  d. Valid renewal capability evidence.
+  e. Valid scheduler evidence.
+- Preserve all existing tests.
+
+IMPORTANT:
+
+- Do not weaken validation rules.
+- Do not hardcode validation scores.
+- Do not fabricate Guidewire Gosu APIs or evidence.
+- Do not modify unrelated modules.
+- Preserve existing architecture.
+
+First inspect the code, implement the changes, run the complete test suite, and provide a report containing modified files, test results and remaining blockers.
