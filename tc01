@@ -1,47 +1,73 @@
-Implement Phase 1 fixes for the Renewal Offer Expiry Batch Generator based on the root-cause analysis.
+Implement Phase 2: Renewal Offer Expiry Executable Evidence Discovery.
 
-Scope:
+Current state:
 
-1. BUSINESS CAPABILITY DISCOVERY
+- 48/48 tests passing.
+- Validation score: 55/100.
+- RenewalPolicyChangeBatch selected.
+- Scheduler validation passing.
+- Business Capability and Class Validation failing.
+- Gosu generation and export blocked.
 
-- Inspect knowledge/capabilities/Renewal.json.
-- Identify the existing capability discovery and refresh pipeline.
-- Populate renewal capability evidence from verified local workspace sources.
-- Include offer expiry, eligibility criteria, PolicyPeriod relationships, status validation and processing requirements only where supported by source evidence.
-- Preserve source locations and evidence traceability.
+Objective:
+Find verified local Guidewire implementation evidence for the actual renewal offer expiry operation.
 
-2. REFERENCE BATCH SELECTION
+Tasks:
 
-- Inspect learned_implementation.py and gs_generator.py.
-- Improve reference matching for RenewalPolicyChangeBatch.
-- Avoid selecting BeginAutomaticRetryRenewalProcess merely because it contains the word Renewal.
-- Match based on entity, business objective, selection criteria, processing logic and expiry behavior.
-- Never fabricate a compatible implementation.
+1. Inspect the complete local workspace, including:
+   
+   - Gosu classes
+   - Renewal-related batch processes
+   - PolicyPeriod and Renewal entities
+   - Renewal offer status transitions
+   - Expiry-related methods
+   - Existing query implementations
+   - Reference batch implementations
 
-3. SCHEDULER EVIDENCE
+2. Search for executable evidence of:
+   
+   - Identifying renewal offers older than 90 days.
+   - Verifying current offer eligibility and status.
+   - Marking eligible offers as expired.
+   - Updating related PolicyPeriod records.
+   - Handling transactions and failures.
+   - Logging processing results.
 
-- Inspect scheduler_generator.py and scheduler_validator.py.
-- Investigate how saved ProcessSchedule entries are discovered.
-- Support a separately cited, workspace-verified scheduler structure when the selected batch reference lacks a saved schedule.
-- Do not reuse an unrelated batch's schedule as implementation evidence.
-- Do not generate fake executable scheduler XML.
+3. Trace every candidate implementation to its actual source file and method.
 
-4. TESTING
+4. Distinguish between:
+   
+   - Verified executable implementation.
+   - Partially matching implementation.
+   - Documentation-only evidence.
+   - Missing implementation.
 
-- Add regression tests for:
-  a. Empty Renewal.json.
-  b. Renewal reference selection ambiguity.
-  c. Missing ProcessSchedule.
-  d. Valid renewal capability evidence.
-  e. Valid scheduler evidence.
+5. If an exact expiry implementation does not exist:
+   
+   - Identify the missing business rules.
+   - Identify the required Guidewire APIs and entities that need verification.
+   - Do not invent Gosu methods or status transitions.
+   - Produce an implementation requirements report.
+
+6. Improve reference matching only where evidence supports it.
+
+7. Add regression tests for all discovered evidence and missing-evidence scenarios.
+
+STRICT RULES:
+
+- Do not bypass validation.
+- Do not fabricate executable evidence.
+- Do not generate placeholder Gosu and mark it verified.
+- Do not modify unrelated modules.
 - Preserve all existing tests.
 
-IMPORTANT:
+Deliver:
 
-- Do not weaken validation rules.
-- Do not hardcode validation scores.
-- Do not fabricate Guidewire Gosu APIs or evidence.
-- Do not modify unrelated modules.
-- Preserve existing architecture.
+- Evidence discovery report.
+- Exact source file and method references.
+- Missing capability list.
+- Recommended implementation design.
+- Test results.
+- Remaining validation blockers.
 
-First inspect the code, implement the changes, run the complete test suite, and provide a report containing modified files, test results and remaining blockers.
+Do not force export until the implementation is genuinely verified.
