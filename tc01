@@ -1,73 +1,13 @@
-Implement Phase 2: Renewal Offer Expiry Executable Evidence Discovery.
-
-Current state:
-
-- 48/48 tests passing.
-- Validation score: 55/100.
-- RenewalPolicyChangeBatch selected.
-- Scheduler validation passing.
-- Business Capability and Class Validation failing.
-- Gosu generation and export blocked.
-
-Objective:
-Find verified local Guidewire implementation evidence for the actual renewal offer expiry operation.
-
-Tasks:
-
-1. Inspect the complete local workspace, including:
-   
-   - Gosu classes
-   - Renewal-related batch processes
-   - PolicyPeriod and Renewal entities
-   - Renewal offer status transitions
-   - Expiry-related methods
-   - Existing query implementations
-   - Reference batch implementations
-
-2. Search for executable evidence of:
-   
-   - Identifying renewal offers older than 90 days.
-   - Verifying current offer eligibility and status.
-   - Marking eligible offers as expired.
-   - Updating related PolicyPeriod records.
-   - Handling transactions and failures.
-   - Logging processing results.
-
-3. Trace every candidate implementation to its actual source file and method.
-
-4. Distinguish between:
-   
-   - Verified executable implementation.
-   - Partially matching implementation.
-   - Documentation-only evidence.
-   - Missing implementation.
-
-5. If an exact expiry implementation does not exist:
-   
-   - Identify the missing business rules.
-   - Identify the required Guidewire APIs and entities that need verification.
-   - Do not invent Gosu methods or status transitions.
-   - Produce an implementation requirements report.
-
-6. Improve reference matching only where evidence supports it.
-
-7. Add regression tests for all discovered evidence and missing-evidence scenarios.
-
-STRICT RULES:
-
-- Do not bypass validation.
-- Do not fabricate executable evidence.
-- Do not generate placeholder Gosu and mark it verified.
-- Do not modify unrelated modules.
-- Preserve all existing tests.
-
-Deliver:
-
-- Evidence discovery report.
-- Exact source file and method references.
-- Missing capability list.
-- Recommended implementation design.
-- Test results.
-- Remaining validation blockers.
-
-Do not force export until the implementation is genuinely verified.
+Find all renewal offers older than 90 days.
+1. Identify the correct PolicyPeriod associated with each renewal offer.
+2. Verify that the renewal offer is still active.
+3. Determine offer age using the authoritative business timestamp.
+4. Exclude offers that are already expired, withdrawn, or not eligible.
+5. Identify the verified Guidewire business operation for expiring eligible renewal offers.
+6. Update the corresponding renewal records using appropriate transaction boundaries.
+7. Log successful and failed offer processing.
+8. Retry failed records once.
+9. Generate a CSV report containing PolicyPeriod ID, offer status, expiry date, and processing result.
+10. Send a summary notification after batch completion.
+11. Do not use generic JobProcess.expire() as proof of renewal-offer expiry.
+12. If no verified executable renewal-expiry implementation exists, block GOSU generation and produce a Capability Gap Report.
