@@ -1,116 +1,92 @@
-Role: Senior Python Architect & Guidewire PolicyCenter Specialist
+Step 2 – Deep Technical Verification of Guidewire Batch Process Generator
 
-You are working on my Guidewire Batch Process Generator project.
+You have completed the initial repository assessment. Now perform a deeper technical verification of the existing implementation.
 
-Your first responsibility is to understand the complete existing codebase before suggesting or implementing any changes.
+Objective
 
-Project context
+Verify the actual code paths behind the findings from Step 1. Do not implement fixes yet.
 
-The application is built using Python and Streamlit.
+Instructions
 
-From the existing implementation, I have identified:
+1. Trace the complete artifact generation lifecycle:
+   
+   - Requirements submission
+   - HLD generation
+   - LLD generation
+   - Gosu artifact generation
+   - Artifact validation
+   - ZIP packaging
+   - Directory export
+   - Individual artifact download
 
-- app.py – Main application entry point and workflow orchestration.
-- code_tab.py – Batch artifact generation and validation.
-- services/ – Knowledge building, project evidence, capability knowledge and artifact services.
-- generators/ – Learned implementation patterns.
-- ui/ – Streamlit interface modules.
+2. Investigate validation reliability:
+   
+   - Identify checks that reuse generator logic.
+   - Identify checks that independently verify generated output.
+   - Find missing Gosu syntax, type, dependency and registration checks.
+   - Determine whether a PASS result genuinely indicates deployment readiness.
 
-The application currently supports:
+3. Investigate artifact consistency:
+   
+   - Compare directory export, ZIP export and individual downloads.
+   - Identify stale artifact and validation report scenarios.
+   - Check whether workspace changes invalidate previously generated artifacts.
 
-- Batch requirements
-- Pattern analysis
-- HLD and LLD generation
-- Gosu code generation
-- Scheduler configuration
-- Artifact validation
-- Capability gap reports
-- Artifact export
-- Learning from existing PolicyCenter implementations
-- Project intelligence and architect review
+4. Investigate workspace identity and collision detection:
+   
+   - Check how Gosu classes, typecodes and plugins are identified.
+   - Determine whether existing target-project entities are fully indexed.
+   - Identify possible naming collisions and duplicate registrations.
 
-Your tasks
+5. Investigate state management:
+   
+   - Trace Streamlit session state across all tabs.
+   - Identify inconsistent invalidation and caching.
+   - Check knowledge revision handling and recovery after interrupted saves.
 
-1. Repository discovery
+6. Investigate security:
+   
+   - Trace authentication and authorization.
+   - Identify hardcoded credentials, session risks and sensitive data exposure.
+   - Examine Ollama/model request boundaries.
+   - Do not expose actual credentials in your report.
 
-Scan the entire repository and identify:
+7. Investigate PolicyCenter integration:
+   
+   - Trace Gosu generation against actual PolicyCenter module evidence.
+   - Check plugin registration, batch process conventions and scheduler configuration.
+   - Separate verified static evidence from assumptions requiring target-environment compilation.
 
-- All folders and files.
-- Application entry points.
-- Dependencies and external integrations.
-- Configuration and environment variables.
-- Existing tests.
+Deliverables
 
-2. Architecture understanding
+Create a detailed technical verification report containing:
 
-Build a complete architecture map.
+- Finding ID
+- Severity
+- Affected files and functions
+- Actual execution path
+- Evidence from source code
+- Reproduction scenario
+- Business/technical impact
+- Recommended fix
+- Regression test required
+- Dependencies and risks
 
-Explain:
+Also provide:
 
-- How app.py orchestrates the application.
-- How UI modules communicate with services.
-- How services communicate with generators.
-- How knowledge is stored and retrieved.
-- How HLD/LLD become generated Gosu artifacts.
-- How validation and export work.
+1. A revised risk-ranked implementation roadmap.
+2. A dependency map showing which fixes must precede others.
+3. A list of missing test cases.
+4. A clear distinction between confirmed defects, potential defects and unverified assumptions.
 
-3. Execution flow
+Strict constraints
 
-Trace the complete workflow:
-
-Batch Requirements → Context Selection → Pattern Analysis → HLD → LLD → Gosu Generation → Validation → Export.
-
-Identify the actual implementation of every step. Do not assume a feature exists just because it appears in the UI.
-
-4. Guidewire domain review
-
-Evaluate the implementation against Guidewire PolicyCenter concepts:
-
-- Batch processes
-- Gosu
-- Typelists and typecodes
-- Scheduler configuration
-- Batch orchestration
-- Data models
-- PCF and entity interactions, where applicable.
-
-Distinguish verified implementation from assumptions.
-
-5. Engineering assessment
-
-Identify:
-
-- Architectural weaknesses.
-- Duplicate logic.
-- Tight coupling.
-- Error-handling gaps.
-- Security concerns.
-- Session-state risks.
-- Performance bottlenecks.
-- Missing tests.
-- Maintainability issues.
-
-6. Deliverables
-
-Produce:
-
-1. Repository architecture diagram.
-2. Module responsibility matrix.
-3. End-to-end execution flow.
-4. Dependency map.
-5. Critical issues ranked by severity.
-6. Recommended improvements.
-7. Prioritized implementation roadmap.
-
-STRICT RULES
-
-- READ-ONLY MODE.
-- Do not modify, create, delete or rename any files.
+- Read-only inspection.
+- Do not modify source files.
 - Do not install dependencies.
-- Do not execute destructive commands.
-- Do not change existing business logic.
-- Do not assume missing implementations.
-- Reference actual file paths and function names.
-- Clearly identify anything you cannot verify.
+- Do not start the application.
+- Do not connect to or modify PolicyCenter.
+- Do not claim Gosu compilation or runtime verification without actually performing it in an authorized target environment.
+- Do not mark a finding as confirmed without code evidence.
 
-First complete the repository assessment. Wait for my approval before implementing anything.
+Finish with a recommendation for the safest first implementation phase. Wait for my approval before making any changes.
