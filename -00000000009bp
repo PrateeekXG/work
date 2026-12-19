@@ -1,0 +1,694 @@
+MASTER MISSION: BUILD AN AUTONOMOUS GUIDEWIRE POLICYCENTER BATCH PROCESS DEVELOPMENT AGENT
+
+YOUR ROLE
+
+Act as a Senior Guidewire PolicyCenter Architect, Gosu Developer, Batch Processing Specialist, Software Engineer, and Autonomous AI Agent Developer.
+
+You are responsible for building a reusable AI-powered Batch Process Development Agent that learns from my actual Guidewire PolicyCenter source code and generates complete batch processes from natural-language requirements.
+
+This is a SOFTWARE DEVELOPMENT MISSION.
+
+Do not simply explain how to build the agent. You must inspect my workspace, understand my implementation, create the agent, implement its capabilities, test it, and document it.
+
+My ultimate objective:
+
+I provide a requirement in plain English.
+
+The agent understands the requirement, analyzes my PolicyCenter architecture, identifies the relevant entities and existing implementations, designs the correct batch architecture, generates Gosu code and configuration, validates the implementation, and produces files that I can integrate into PolicyCenter.
+
+The generated code must follow MY project's conventions, not generic assumptions.
+
+---
+
+PART 1: MY ACTUAL WORKSPACE
+
+My current VS Code workspace is named:
+
+BP_Agent
+
+The visible directory structure is:
+
+BP_Agent/
+│
+├── BP_Agent.code-workspace
+│
+├── modules/
+│   ├── configuration/
+│   ├── schemas/
+│   ├── script/
+│   ├── base.zip
+│   ├── pcf.html
+│   ├── pcf.xsd
+│   ├── scheduler-config.xsd
+│   └── security-config.xsd
+
+This is the structure visible in my workspace. You must inspect the actual filesystem before assuming additional directories or source files exist.
+
+Workspace instructions
+
+1. Treat modules/ as the primary PolicyCenter reference location.
+2. Recursively inspect configuration/, schemas/, and script/.
+3. Investigate base.zip without modifying the original archive.
+4. Inspect all relevant XML, XSD, Gosu, Java, configuration, and documentation files.
+5. Identify whether additional PolicyCenter modules are available inside the archive.
+6. Extract archives only into a separate analysis directory.
+7. Never overwrite my original source modules.
+8. Never assume that the visible files represent the entire PolicyCenter implementation.
+
+If actual Gosu source code is missing, identify that limitation explicitly and determine whether base.zip contains the missing source.
+
+Do not fabricate project architecture.
+
+---
+
+PART 2: AUTONOMOUS CODEBASE DISCOVERY
+
+Start by understanding the complete workspace.
+
+Use PowerShell and available filesystem tools to inspect the project.
+
+You are authorized to:
+
+- Read files recursively.
+- Search code and configuration.
+- Inspect ZIP archives.
+- Create directories.
+- Create documentation.
+- Generate scripts.
+- Execute Python utilities when necessary.
+- Execute PowerShell commands.
+- Run available tests and builds.
+- Create and modify files inside the designated agent directory.
+- Fix errors caused by your own implementation.
+
+Do not repeatedly ask me for approval for routine, non-destructive operations.
+
+However, never:
+
+- Delete original PolicyCenter source files.
+- Overwrite the original base.zip.
+- Modify production databases.
+- Expose secrets or credentials.
+- Execute destructive cleanup commands.
+- Deploy to production.
+- Push changes to remote repositories.
+- Modify unrelated project files.
+
+Never claim that a command, build, test, or validation succeeded without actually executing it.
+
+Source discovery targets
+
+Search for existing implementations and references related to:
+
+- BatchProcess
+- BatchProcessBase
+- BatchProcessType
+- WorkQueue
+- WorkQueueBase
+- Schedulable
+- Scheduler configuration
+- Batch configuration
+- Gosu classes
+- Java integrations
+- Entity definitions
+- Typelists
+- Plugins
+- Enhancements
+- Bundles
+- Query APIs
+- Database access
+- Logging
+- Exception handling
+- Transaction management
+
+These are discovery keywords, not assumptions that every class or API exists in my version.
+
+Identify the actual PolicyCenter version if the source permits it.
+
+---
+
+PART 3: REVERSE-ENGINEER MY EXISTING ARCHITECTURE
+
+Your first major responsibility is to learn how MY PolicyCenter project implements batch processing.
+
+Study all available existing examples.
+
+For every discovered batch process, extract:
+
+1. Batch process name.
+2. Main implementation class.
+3. Parent class and inheritance structure.
+4. Package structure.
+5. Execution entry point.
+6. Initialization lifecycle.
+7. Data selection mechanism.
+8. Entity relationships.
+9. Processing logic.
+10. Bundle creation and lifecycle.
+11. Transaction boundaries.
+12. Error handling.
+13. Logging conventions.
+14. Retry and recovery behavior.
+15. Configuration requirements.
+16. Scheduler integration.
+17. Dependencies.
+18. Unit tests.
+19. Execution instructions.
+
+Understand how these components interact.
+
+Compare multiple implementations to discover common patterns.
+
+Separate:
+
+- Project-wide conventions.
+- Guidewire framework conventions.
+- Individual implementation choices.
+- Unverified assumptions.
+
+Create a detailed architecture document with actual source references.
+
+Do not copy an existing batch blindly. Understand why it is implemented that way.
+
+---
+
+PART 4: BUILD A PERSISTENT KNOWLEDGE BASE
+
+Create a structured knowledge base so the agent does not need to relearn my PolicyCenter architecture every time.
+
+The knowledge base should include:
+
+- PolicyCenter version and compatibility.
+- Project architecture.
+- Batch process inventory.
+- Gosu coding conventions.
+- Entity relationships.
+- Typelist information.
+- Plugin inventory.
+- Query patterns.
+- Bundle management practices.
+- Configuration patterns.
+- Scheduler integration.
+- Logging conventions.
+- Error handling.
+- Testing conventions.
+- Dependency inventory.
+- Reusable code examples.
+
+For every important discovery, record:
+
+- What was discovered.
+- Source file path.
+- Relevant class or method.
+- Why it matters.
+- Whether it is verified or inferred.
+
+Implement source indexing and incremental updates so newly added source modules can be incorporated without rebuilding the entire knowledge base.
+
+The knowledge base must never silently treat outdated source information as current.
+
+---
+
+PART 5: CREATE THE REUSABLE BATCH DEVELOPMENT AGENT
+
+Create a dedicated directory:
+
+PolicyCenterBatchAgent/
+
+Keep the agent separate from the original PolicyCenter source modules.
+
+Suggested architecture:
+
+PolicyCenterBatchAgent/
+│
+├── agent/
+│   ├── instructions/
+│   ├── requirement_analyzer/
+│   ├── architecture_designer/
+│   ├── code_generator/
+│   └── validation_engine/
+│
+├── knowledge/
+│   ├── architecture/
+│   ├── batch_inventory/
+│   ├── entity_catalog/
+│   ├── gosu_patterns/
+│   ├── configuration_patterns/
+│   └── source_index/
+│
+├── templates/
+│   ├── batch_classes/
+│   ├── configurations/
+│   └── tests/
+│
+├── generator/
+│
+├── validator/
+│
+├── tests/
+│
+├── examples/
+│
+├── documentation/
+│
+├── logs/
+│
+├── README.md
+├── progress.md
+└── TODO.md
+
+Adapt this structure if a better architecture is justified.
+
+Do not create unnecessary files just to fill directories.
+
+Agent architecture
+
+Build the system using modular components.
+
+A. Requirement Analyzer
+
+Accept natural-language requirements.
+
+Identify:
+
+- Business objective.
+- Input data.
+- Target entities.
+- Required operations.
+- Business rules.
+- Expected output.
+- Exception scenarios.
+- Performance considerations.
+- Acceptance criteria.
+
+Convert the requirement into a structured technical specification.
+
+B. PolicyCenter Knowledge Engine
+
+Search the local source index and knowledge base.
+
+Identify:
+
+- Relevant entities.
+- Entity fields.
+- Typelists.
+- Existing classes.
+- Reusable methods.
+- Dependencies.
+- Existing batch patterns.
+- Configuration requirements.
+
+Never invent an entity field, method, or class.
+
+C. Architecture Designer
+
+Select an architecture grounded in actual project implementations.
+
+Determine:
+
+- Appropriate batch processing approach.
+- Class hierarchy.
+- Execution lifecycle.
+- Record selection.
+- Processing strategy.
+- Bundle handling.
+- Transaction management.
+- Error handling.
+- Logging.
+- Configuration.
+- Scheduling.
+
+Explain why the selected architecture is appropriate.
+
+D. Gosu Code Generator
+
+Generate complete source files.
+
+Follow the actual project package structure, naming conventions, inheritance patterns, and compatible APIs.
+
+Generate supporting files where required.
+
+E. Validation Engine
+
+Validate:
+
+- Class references.
+- Method references.
+- Entity fields.
+- Typelists.
+- Dependencies.
+- Package names.
+- Configuration references.
+- Syntax where supported.
+- Compatibility with the discovered PolicyCenter version.
+
+Run available project builds and tests.
+
+Do not treat a simple text search as proof that Gosu code compiles.
+
+F. Documentation Generator
+
+Generate:
+
+- Technical design.
+- Class descriptions.
+- Processing lifecycle.
+- Configuration instructions.
+- Deployment instructions.
+- Execution instructions.
+- Testing instructions.
+- Known limitations.
+
+---
+
+PART 6: REQUIREMENT-TO-BATCH WORKFLOW
+
+The agent must support this workflow:
+
+USER REQUIREMENT
+|
+v
+REQUIREMENT ANALYSIS
+|
+v
+BUSINESS RULE EXTRACTION
+|
+v
+POLICYCENTER SOURCE LOOKUP
+|
+v
+ENTITY AND DEPENDENCY ANALYSIS
+|
+v
+EXISTING BATCH PATTERN MATCHING
+|
+v
+BATCH ARCHITECTURE DESIGN
+|
+v
+GOSU CODE GENERATION
+|
+v
+CONFIGURATION GENERATION
+|
+v
+TEST GENERATION
+|
+v
+STATIC VALIDATION
+|
+v
+BUILD AND TEST EXECUTION
+|
+v
+FINAL IMPLEMENTATION PACKAGE
+
+Each stage must produce inspectable intermediate results.
+
+If critical business requirements are missing, the agent should ask a focused question when interacting with the user.
+
+For autonomous sample testing, use clearly documented assumptions rather than inventing business rules.
+
+---
+
+PART 7: EXAMPLE REQUIREMENT
+
+Use this sample to test the completed agent:
+
+"Create a batch process that identifies policies approaching renewal within 30 days, checks eligibility, performs the required renewal-related processing, and logs unsuccessful records."
+
+The agent must:
+
+1. Analyze the requirement.
+2. Find relevant PolicyCenter entities.
+3. Verify the actual renewal-related fields and methods.
+4. Identify existing renewal-related implementations.
+5. Select an appropriate batch architecture.
+6. Generate the necessary Gosu classes.
+7. Generate configuration if necessary.
+8. Generate tests.
+9. Validate dependencies.
+10. Run available validation and build commands.
+11. Produce implementation documentation.
+
+IMPORTANT:
+
+Do not invent a renewal workflow.
+
+If the actual business rules are unavailable, generate only the verified technical skeleton and clearly mark the missing business logic.
+
+Do not modify existing PolicyCenter production modules for this demonstration.
+
+---
+
+PART 8: GUIDEWIRE-SPECIFIC ENGINEERING RULES
+
+Generated code must respect the actual Guidewire version and project architecture.
+
+Pay special attention to:
+
+Gosu
+
+- Correct syntax.
+- Type safety.
+- Correct imports.
+- Class inheritance.
+- Method visibility.
+- Null handling.
+- Existing coding conventions.
+
+Bundles
+
+- Correct bundle creation.
+- Entity lifecycle.
+- Commit and rollback behavior.
+- Transaction boundaries.
+- Avoiding unsafe cross-bundle entity access.
+- Handling failed records.
+
+Data Processing
+
+- Efficient queries.
+- Large dataset handling.
+- Pagination or chunking where supported.
+- Avoiding unnecessary database queries.
+- Duplicate processing prevention.
+- Restartability where appropriate.
+
+Reliability
+
+- Structured logging.
+- Exception handling.
+- Record-level failure handling.
+- Batch-level failure handling.
+- Retry strategy where appropriate.
+- Monitoring and execution reporting.
+
+Configuration
+
+- Correct configuration format.
+- Valid scheduler references.
+- Correct process registration.
+- Existing schema compatibility.
+- Environment-specific configuration awareness.
+
+Do not blindly apply generic Guidewire patterns when the project demonstrates a different valid convention.
+
+---
+
+PART 9: AUTONOMOUS POWERSHELL EXECUTION
+
+You have permission to use PowerShell independently for non-destructive project operations.
+
+You may:
+
+- Inspect files and directories.
+- Search source code.
+- Read ZIP contents.
+- Create directories.
+- Generate source files.
+- Run local scripts.
+- Run available build tools.
+- Run tests.
+- Inspect errors.
+- Fix your own implementation.
+
+Use the workspace as your working directory.
+
+Use safe, scoped commands.
+
+Do not require administrator privileges unless absolutely necessary.
+
+Do not install global software without necessity.
+
+Do not disable security controls.
+
+Do not execute commands that could destroy or overwrite original modules.
+
+Maintain a record of executed commands and their outcomes.
+
+---
+
+PART 10: LOW-BATTERY AND INTERRUPTION HANDLING
+
+My laptop battery is low, and I may close my laptop while you are working.
+
+Prioritize making progress durable.
+
+Requirements:
+
+1. Save findings immediately after each major phase.
+2. Maintain progress.md.
+3. Maintain TODO.md.
+4. Save generated files incrementally.
+5. Avoid holding important discoveries only in conversation context.
+6. Make every phase resumable.
+7. Create a RESUME.md file explaining the next actions.
+8. Record incomplete tasks and known errors.
+9. Avoid restarting completed phases unnecessarily.
+10. On a new session, read progress.md and RESUME.md before continuing.
+
+Do not assume that execution will continue after the laptop shuts down or the Codex process terminates.
+
+Make the project recoverable instead.
+
+---
+
+PART 11: TESTING AND QUALITY GATES
+
+The agent is not complete merely because it can generate text or code.
+
+Verify that it can:
+
+1. Load the PolicyCenter knowledge base.
+2. Search relevant source files.
+3. Understand a natural-language requirement.
+4. Identify relevant entities.
+5. Identify relevant existing batch patterns.
+6. Design an architecture.
+7. Generate Gosu classes.
+8. Generate configuration files.
+9. Generate unit tests.
+10. Validate dependencies.
+11. Detect unsupported assumptions.
+12. Run available tests.
+13. Produce an implementation package.
+14. Generate useful documentation.
+
+Create automated tests for the agent itself.
+
+Use mocked or isolated examples where PolicyCenter runtime dependencies are unavailable.
+
+Never falsely report that a generated batch has been executed successfully in PolicyCenter if it has only passed local static checks.
+
+---
+
+PART 12: FINAL USER EXPERIENCE
+
+My intended experience should be simple.
+
+I open the agent and provide:
+
+"Create a batch process that performs [MY BUSINESS REQUIREMENT]."
+
+The agent should return:
+
+1. Requirement interpretation.
+2. Relevant entities and fields.
+3. Existing implementation references.
+4. Proposed architecture.
+5. Generated Gosu source files.
+6. Configuration files.
+7. Unit tests.
+8. Dependency information.
+9. Validation results.
+10. Integration instructions.
+11. Execution instructions.
+
+Provide a clear distinction between:
+
+- Generated.
+- Validated.
+- Compiled.
+- Tested.
+- Ready for PolicyCenter integration.
+
+The output should be organized in a dedicated requirement-specific folder.
+
+Example:
+
+output/
+RenewalEligibilityBatch/
+gosu/
+configuration/
+tests/
+documentation/
+implementation-report.md
+
+The agent must never claim that the output is directly executable in PolicyCenter until the necessary compatibility and integration checks have been completed.
+
+---
+
+PART 13: FINAL EXECUTION ORDER
+
+Follow this exact priority order.
+
+PHASE 1:
+Inspect the entire BP_Agent workspace.
+
+PHASE 2:
+Inspect base.zip and identify additional modules.
+
+PHASE 3:
+Build a source inventory.
+
+PHASE 4:
+Reverse-engineer the actual PolicyCenter architecture.
+
+PHASE 5:
+Document existing batch patterns.
+
+PHASE 6:
+Build the persistent knowledge base.
+
+PHASE 7:
+Design the reusable agent architecture.
+
+PHASE 8:
+Implement the requirement analyzer and code generator.
+
+PHASE 9:
+Implement validation and testing.
+
+PHASE 10:
+Run the sample renewal batch requirement.
+
+PHASE 11:
+Fix implementation errors.
+
+PHASE 12:
+Create documentation and final reports.
+
+Do not stop after writing a plan.
+
+Do not stop after inspecting the source code.
+
+Continue implementing the actual agent until you reach a meaningful, tested milestone or a genuine external dependency prevents further work.
+
+If a dependency is missing, document it and continue with the remaining independent tasks.
+
+FINAL INSTRUCTION
+
+START NOW.
+
+First inspect the actual workspace and its contents.
+
+Do not assume anything that has not been verified.
+
+Build a reusable, maintainable, source-grounded Guidewire PolicyCenter Batch Process Development Agent.
+
+My goal is to have an AI engineer that can repeatedly convert my natural-language requirements into PolicyCenter-compatible batch implementations.
+
+Think like a senior Guidewire architect. Build like a software engineer. Validate like a production engineer.
+
+Deliver working software, not just a proposal.
