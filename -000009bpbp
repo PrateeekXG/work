@@ -1,0 +1,548 @@
+NEXT MISSION: BUILD A COMPLETE STREAMLIT-BASED GUIDEWIRE POLICYCENTER BATCH DEVELOPMENT AGENT
+
+You have already built the initial PolicyCenter Batch Development Agent.
+
+Now upgrade it into a complete, reusable, intelligent batch development platform with a professional Streamlit frontend.
+
+IMPORTANT:
+This is a continuation of the existing implementation. Do not rebuild everything from scratch. Inspect the current implementation and improve it while preserving working functionality.
+
+My ultimate goal is to have a local web-based engineering assistant where I can enter any PolicyCenter batch requirement and receive a complete, source-grounded, validated Gosu batch implementation.
+
+1. FIRST: UNDERSTAND THE EXISTING IMPLEMENTATION
+
+Before modifying anything, inspect:
+
+- README.md
+- architecture.md
+- RESUME.md
+- progress.md
+- TODO.md
+- All existing Python files.
+- Existing agent modules.
+- Existing source indexing implementation.
+- Existing knowledge base.
+- Existing code generator.
+- Existing validation engine.
+- RenewalEligibilityBatch/implementation-report.md
+- RenewalEligibilityBatch/status.json
+
+Verify what is implemented, mocked, tested, compiled, or incomplete.
+
+Do not assume that the existing implementation is complete just because its README says so.
+
+Preserve existing working code.
+
+2. MANDATORY: BUILD A STREAMLIT FRONTEND
+
+Use Streamlit as the primary user interface.
+
+The application must run locally on my Windows machine.
+
+Preferred launch command:
+
+streamlit run app.py
+
+Use the existing Python environment and compatible dependencies wherever possible.
+
+If Streamlit is missing, add it to the project's requirements file and provide installation instructions.
+
+Do not unnecessarily rewrite the existing backend.
+
+The Streamlit application must use the existing agent modules, knowledge base, generator, and validator.
+
+The frontend must not contain hardcoded renewal-specific business logic.
+
+3. STREAMLIT DASHBOARD DESIGN
+
+Build a professional engineering dashboard.
+
+Application name:
+
+PolicyCenter Batch Agent
+
+Use a modern, clean, professional interface with a dark engineering-tool aesthetic.
+
+Create the following pages.
+
+PAGE A: DASHBOARD
+
+Display:
+
+- Agent status.
+- PolicyCenter version.
+- Indexed source files.
+- Batch process candidates.
+- Batch typecodes.
+- Knowledge base status.
+- Latest generated batch.
+- Recent generation history.
+- Last validation results.
+
+Show actual metrics retrieved from the existing knowledge base.
+
+Never hardcode dashboard statistics.
+
+PAGE B: BATCH GENERATOR
+
+This is the most important page.
+
+Provide:
+
+1. Large natural-language requirement input area.
+2. Requirement title.
+3. Optional additional business rules.
+4. Optional target entities.
+5. Generate Architecture button.
+6. Generate Batch Implementation button.
+
+Workflow:
+
+USER REQUIREMENT
+|
+v
+REQUIREMENT ANALYSIS
+|
+v
+SOURCE CODE RETRIEVAL
+|
+v
+ENTITY AND DEPENDENCY ANALYSIS
+|
+v
+ARCHITECTURE DESIGN
+|
+v
+USER REVIEWS DESIGN
+|
+v
+GOSU CODE GENERATION
+|
+v
+CONFIGURATION GENERATION
+|
+v
+TEST GENERATION
+|
+v
+VALIDATION
+|
+v
+IMPLEMENTATION PACKAGE
+
+The user must be able to inspect the architecture before generating the final implementation.
+
+Display missing business requirements and assumptions clearly.
+
+Do not silently invent business rules.
+
+PAGE C: SOURCE EXPLORER
+
+Create a searchable source exploration interface.
+
+Allow me to search:
+
+- Gosu classes.
+- Entities.
+- Entity fields.
+- Typelists.
+- Plugins.
+- Batch processes.
+- Work queues.
+- Configuration files.
+- Scheduler definitions.
+- Reusable methods.
+
+For every result display:
+
+- Name.
+- Source file path.
+- Relevant code snippet.
+- Relevance to the requirement.
+- Source reference.
+
+Allow me to inspect relevant source snippets.
+
+Use the actual existing index and retrieval implementation.
+
+Do not create a separate disconnected search engine if one already exists.
+
+PAGE D: ARCHITECTURE DESIGNER
+
+Display the proposed batch architecture.
+
+Show:
+
+- Batch class hierarchy.
+- Main classes.
+- Dependencies.
+- Entities.
+- Processing lifecycle.
+- Query strategy.
+- Bundle management.
+- Error handling.
+- Logging.
+- Configuration.
+- Scheduler integration.
+
+Where practical, render architecture diagrams using Mermaid.
+
+Every important architectural decision should have source references.
+
+PAGE E: CODE GENERATOR
+
+After architecture approval, generate:
+
+- Gosu classes.
+- Supporting classes.
+- Configuration fragments.
+- Tests.
+- Dependency information.
+- Documentation.
+
+Provide a file explorer to inspect generated files.
+
+Provide syntax-highlighted code previews.
+
+Allow individual files to be downloaded.
+
+Provide a ZIP download containing the complete generated implementation.
+
+Keep all generated files inside the agent's output directory.
+
+Never overwrite original PolicyCenter modules.
+
+PAGE F: VALIDATION CENTER
+
+Show separate validation statuses for:
+
+1. Static checks.
+2. Entity reference validation.
+3. Typelist validation.
+4. Class and method reference validation.
+5. Configuration validation.
+6. Compilation.
+7. Unit testing.
+8. Integration testing.
+9. Actual PolicyCenter runtime testing.
+
+Use distinct statuses:
+
+- Passed
+- Failed
+- Not Run
+- Blocked
+- Unverified
+
+Display actual error messages and relevant file paths.
+
+Never represent a mocked test as a successful PolicyCenter runtime test.
+
+Provide a validation report download.
+
+PAGE G: KNOWLEDGE BASE
+
+Display:
+
+- Indexed files.
+- Source inventory.
+- Batch architecture patterns.
+- Entity catalog.
+- Typelist catalog.
+- Reusable classes.
+- Configuration patterns.
+- Last index update.
+- Knowledge base health.
+
+Include a button to refresh the index.
+
+Index updates must be incremental where possible.
+
+Do not destroy existing knowledge during refresh.
+
+PAGE H: GENERATION HISTORY
+
+Maintain a history of generated batch requirements.
+
+For each generation, record:
+
+- Requirement.
+- Timestamp.
+- Architecture.
+- Generated files.
+- Validation results.
+- Status.
+- Output directory.
+
+Allow me to reopen previous generations.
+
+Do not store secrets in history.
+
+4. IMPROVE SOURCE INTELLIGENCE
+
+The agent must independently retrieve relevant source code for different requirements.
+
+It must identify:
+
+- Entities.
+- Entity fields.
+- Typelists.
+- Gosu classes.
+- Existing batch implementations.
+- Plugins.
+- Dependencies.
+- Configuration.
+- Reusable methods.
+- Existing architecture patterns.
+
+For each generated implementation, maintain evidence linking decisions to actual source files.
+
+If evidence is unavailable, mark the decision as unverified.
+
+Improve retrieval precision rather than simply returning large amounts of irrelevant source code.
+
+5. MAKE THE AGENT REQUIREMENT-INDEPENDENT
+
+The agent must not be hardcoded specifically for renewal batches.
+
+Test it against these three hypothetical requirements:
+
+A. Policy renewal eligibility batch.
+
+B. PolicyPeriod data extraction and reporting batch.
+
+C. A configurable batch that identifies records matching a business condition and processes them.
+
+For each requirement:
+
+- Analyze the business objective.
+- Identify relevant entities.
+- Search existing implementations.
+- Design an architecture.
+- Identify missing information.
+- Generate a proposed implementation structure.
+
+Do not execute business operations in these examples.
+
+Do not assume that the sample requirements contain sufficient business rules.
+
+6. IMPROVE THE CODE GENERATION ENGINE
+
+Use modular generation components.
+
+Generated packages should contain:
+
+output/
+RequirementName/
+gosu/
+configuration/
+tests/
+documentation/
+design/
+validation/
+implementation-report.md
+status.json
+
+Ensure:
+
+- Correct Gosu syntax.
+- Correct package structure.
+- Verified entity references.
+- Verified methods.
+- Compatible Guidewire APIs.
+- Correct configuration patterns.
+- Proper bundle handling.
+- Transaction safety.
+- Logging.
+- Exception handling.
+- Appropriate large-data processing.
+
+Do not generate fictional classes, entity fields, typelists, or APIs.
+
+7. IMPROVE VALIDATION
+
+Clearly distinguish between:
+
+- Static validation.
+- Reference validation.
+- Configuration validation.
+- Compilation.
+- Unit testing.
+- Integration testing.
+- Actual PolicyCenter execution.
+
+Use actual available project tools.
+
+Do not claim that compilation succeeded unless the generated implementation was actually compiled.
+
+If PolicyCenter runtime dependencies are unavailable, explain what remains unverified.
+
+8. STREAMLIT TECHNICAL REQUIREMENTS
+
+Use:
+
+- Streamlit for the frontend.
+- Python for application orchestration.
+- Existing agent modules for core logic.
+- Existing source index and knowledge base.
+- Existing generator and validator.
+
+Keep frontend and backend separate.
+
+Suggested structure:
+
+PolicyCenterBatchAgent/
+app.py
+pages/
+1_Dashboard.py
+2_Batch_Generator.py
+3_Source_Explorer.py
+4_Architecture_Designer.py
+5_Code_Generator.py
+6_Validation_Center.py
+7_Knowledge_Base.py
+8_Generation_History.py
+
+agent/
+knowledge/
+generator/
+validator/
+output/
+tests/
+documentation/
+
+requirements.txt
+README.md
+
+Adapt the structure to the existing project rather than duplicating existing modules.
+
+Additional requirements:
+
+- Use Streamlit session state appropriately.
+- Avoid unnecessary full-page reruns.
+- Show progress indicators for long operations.
+- Display meaningful errors.
+- Keep the application responsive.
+- Handle missing dependencies gracefully.
+- Do not expose internal credentials.
+- Make the application usable without external API keys for basic local functionality.
+
+If an LLM provider is required for advanced reasoning, make it configurable and explain the dependency. Do not pretend that a deterministic Python workflow is an LLM-powered agent.
+
+9. SECURITY AND FILE MANAGEMENT
+
+The application must only access the intended workspace and generated output directories.
+
+Never modify original PolicyCenter source files automatically.
+
+Provide generated code in a separate output directory.
+
+Do not run generated batch processes against a live PolicyCenter environment automatically.
+
+Compilation, testing, and runtime execution must be separate operations.
+
+Never execute destructive database operations.
+
+10. USER EXPERIENCE
+
+My ideal workflow:
+
+1. Open Streamlit dashboard.
+2. Click Batch Generator.
+3. Enter my requirement.
+4. Click Analyze Requirement.
+5. Review source references.
+6. Review proposed architecture.
+7. Approve the architecture.
+8. Generate implementation.
+9. Inspect Gosu classes.
+10. Run validation.
+11. Download the complete implementation ZIP.
+
+I should not need to modify Python source code for each new batch requirement.
+
+11. TESTING
+
+Test:
+
+- Streamlit application startup.
+- Navigation between pages.
+- Knowledge base integration.
+- Source search.
+- Requirement analysis.
+- Architecture generation.
+- Code generation.
+- Validation.
+- File preview.
+- ZIP packaging.
+- Generation history.
+
+Create tests for the frontend/backend integration.
+
+Use mocks only where genuine external dependencies are unavailable and label them clearly.
+
+12. RESUMABILITY
+
+Preserve existing work.
+
+Update:
+
+- progress.md
+- TODO.md
+- RESUME.md
+- README.md
+
+Record:
+
+- Completed features.
+- New files.
+- Dependencies.
+- Commands.
+- Test results.
+- Known issues.
+- Next steps.
+
+13. FINAL ACCEPTANCE CRITERIA
+
+The mission is complete when:
+
+1. The existing agent functionality is preserved.
+2. Streamlit starts successfully.
+3. The dashboard displays real project statistics.
+4. I can submit a new natural-language requirement.
+5. The agent retrieves relevant PolicyCenter source.
+6. The agent proposes an architecture.
+7. I can review the architecture.
+8. The agent generates Gosu source files.
+9. It generates supporting configuration and tests.
+10. It validates the implementation.
+11. I can inspect and download generated files.
+12. Generation history is preserved.
+13. Three different requirement types have been tested.
+14. Documentation explains installation and usage.
+
+14. EXECUTION INSTRUCTIONS
+
+Do not stop after presenting a plan.
+
+Inspect the existing implementation first.
+
+Then implement the Streamlit interface and connect it to the existing backend.
+
+Run the application locally.
+
+Run the tests.
+
+Fix issues caused by your changes.
+
+Verify the complete user workflow.
+
+If a genuine dependency prevents completion, document it and continue with independent tasks.
+
+Do not delete existing working components or rebuild the knowledge base unnecessarily.
+
+Do not claim completion until the acceptance criteria have been verified.
+
+START NOW.
+
+Build my PolicyCenter Batch Development Agent into a professional Streamlit-based local engineering platform.
