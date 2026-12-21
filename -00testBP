@@ -1,0 +1,16 @@
+Create a batch process that identifies PolicyPeriod records matching a configurable status and effective-date condition.
+
+Requirements:
+
+1. Analyze the relevant PolicyCenter entities and fields.
+2. Identify existing batch architecture and reusable Gosu classes.
+3. Use verified entity fields and typelists.
+4. Generate the batch architecture.
+5. Generate the Gosu implementation and required configuration.
+6. Include logging and exception handling.
+7. Generate appropriate GUnit tests.
+8. Validate all class and field references.
+9. Do not update or modify any PolicyCenter records.
+10. Generate the implementation package and validation report.
+
+If any business rule or entity field is unknown, identify it rather than inventing it.
