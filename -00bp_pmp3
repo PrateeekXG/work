@@ -1,0 +1,205 @@
+CRITICAL BUG FIX: POLICY CENTER AGENT GENERATES EMPTY GOSU SKELETONS
+
+The Streamlit application is working, but the generated Gosu implementation is incomplete.
+
+I submitted a PolicyPeriod batch requirement.
+
+The agent generated:
+
+override function checkInitialConditions() : boolean {
+    return false
+}
+
+protected override function doWork() {
+    // Record selection and business actions require an approved specification.
+}
+
+This is NOT an acceptable final implementation.
+
+The agent is generating placeholder classes instead of implementing the verified parts of the requested batch process.
+
+OBJECTIVE
+
+Fix the requirement analysis, architecture design, and Gosu code-generation pipeline so that the agent generates meaningful, source-grounded implementations.
+
+Do not simply remove comments or replace return false with return true.
+
+Investigate and fix the underlying problem.
+
+1. TRACE THE ENTIRE GENERATION PIPELINE
+
+Inspect:
+
+- Streamlit Batch Generator page.
+- Requirement analyzer.
+- Source retrieval engine.
+- Architecture designer.
+- Code generator.
+- Gosu templates.
+- Validation engine.
+- Requirement specification model.
+
+Identify exactly why the generated implementation contains placeholder methods.
+
+Determine whether the issue is caused by:
+
+- Hardcoded templates.
+- Missing source retrieval.
+- Missing business-rule extraction.
+- Overly restrictive safety checks.
+- Missing entity metadata.
+- Incomplete architecture design.
+- Generator fallback logic.
+
+Document the root cause.
+
+2. STUDY REAL POLICY CENTER BATCH IMPLEMENTATIONS
+
+Search my actual PolicyCenter source code for working batch implementations.
+
+Inspect their:
+
+- Class hierarchy.
+- Constructor.
+- BatchProcessType.
+- checkInitialConditions().
+- doWork().
+- Record selection.
+- Query implementation.
+- Bundle handling.
+- Logging.
+- Exception handling.
+- Configuration.
+- Execution lifecycle.
+
+Use verified project implementations as templates.
+
+Do not invent APIs or copy generic Guidewire examples without checking compatibility with PolicyCenter 9.0.10.20.
+
+3. IMPLEMENT PARTIAL REQUIREMENTS INTELLIGENTLY
+
+The agent must distinguish between:
+
+A. Known technical implementation details.
+
+B. Missing business decisions.
+
+C. Unknown technical dependencies.
+
+It must implement everything that can be verified independently.
+
+For missing business rules, ask focused questions rather than generating empty methods.
+
+For example, if I request:
+
+"Create a batch that identifies PolicyPeriod records matching a configurable status and effective-date condition."
+
+The agent should identify:
+
+- Relevant entity.
+- Verified status field.
+- Verified effective-date field.
+- Existing query patterns.
+- Existing batch architecture.
+
+It should then identify any missing configuration values.
+
+4. GENERATE ACTUAL GOSU IMPLEMENTATION
+
+The generated code must contain meaningful implementations of:
+
+- Constructor.
+- Initial-condition validation.
+- Record selection.
+- Query execution.
+- Record iteration.
+- Appropriate logging.
+- Exception handling.
+- Transaction management where required.
+
+Use the actual APIs and patterns discovered in my project.
+
+Do not automatically use return true just to make compilation pass.
+
+Do not automatically commit database changes.
+
+For the current PolicyPeriod example, implement a READ-ONLY batch that identifies matching records and logs their identifiers.
+
+No PolicyCenter records should be modified.
+
+5. IMPROVE REQUIREMENT APPROVAL
+
+Before final code generation, show:
+
+- Requirement interpretation.
+- Entity and field evidence.
+- Proposed query.
+- Batch architecture.
+- Missing business decisions.
+- Processing behavior.
+
+Allow me to approve the technical implementation.
+
+If a critical field or API is unknown, stop that specific implementation and explain what evidence is missing.
+
+6. IMPLEMENTATION VALIDATION
+
+Add a specific validation rule:
+
+A generated batch cannot be marked implementation-complete if:
+
+- doWork() is empty.
+- checkInitialConditions() contains an unexplained hardcoded false.
+- Required record selection is missing.
+- The primary business logic is only a TODO comment.
+- The generated code contains unresolved placeholder methods.
+
+Distinguish between a valid intentionally disabled scaffold and a completed implementation.
+
+7. TEST THE FIX
+
+Regenerate the PolicyPeriodRecords example.
+
+Verify that:
+
+1. The class follows an actual project batch pattern.
+2. The query uses verified entity fields.
+3. The batch contains meaningful processing logic.
+4. The implementation is read-only.
+5. Logging is implemented.
+6. Exceptions are handled.
+7. Tests cover the relevant logic.
+8. Compilation is attempted using the actual available build environment.
+
+Do not modify original PolicyCenter modules.
+
+8. PRESERVE THE EXISTING APPLICATION
+
+Keep the Streamlit dashboard and all existing functionality.
+
+Update the generator and validation engine rather than rebuilding the application.
+
+Record the root cause, modifications, and test results.
+
+START BY INVESTIGATING THE GENERATOR. DO NOT GENERATE ANOTHER PLACEHOLDER BATCH.
+
+ADDITIONAL CRITICAL REQUIREMENT: NEVER LEAVE doWork() UNIMPLEMENTED
+
+For every approved batch requirement, generate a meaningful implementation of doWork().
+
+For the current PolicyPeriodRecords example, doWork() must:
+
+- Execute a query using verified PolicyPeriod entity fields.
+- Retrieve records matching the approved conditions.
+- Iterate over matching records.
+- Log the relevant PolicyPeriod identifiers and useful processing information.
+- Handle individual record errors appropriately.
+- Follow the actual project's batch processing and transaction conventions.
+
+Do not generate an empty method, placeholder comment, or TODO instead of the implementation.
+
+If a required field, API, or business rule cannot be verified, ask me for clarification or explicitly identify the blocker.
+
+A batch can only be marked COMPLETE when its actual record-selection and processing logic is implemented and validated.
+
+The current example must remain strictly READ-ONLY. Do not update, modify, or commit any PolicyCenter records.
