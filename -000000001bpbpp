@@ -1,0 +1,164 @@
+MISSION 2.5 – FULL CAPABILITY AUDIT OF THE POLICY CENTER BATCH DEVELOPMENT AGENT
+
+You have already built the PolicyCenter Batch Development Agent and implemented the previous fixes.
+
+Your task now is to determine whether the agent genuinely fulfils its original objective: generating different, source-grounded, compilable PolicyCenter batch processes from natural-language requirements.
+
+1. Preserve the Existing System
+
+- Do not rebuild the application.
+- Do not remove existing functionality.
+- Do not overwrite previous generated implementations.
+- Do not modify original PolicyCenter modules.
+- Work only inside the agent workspace.
+- Preserve the Streamlit dashboard and knowledge index.
+
+2. Test Three Different Batch Requirements
+
+Run the existing requirement-analysis and generation pipeline against these three requirements.
+
+Test A: PolicyPeriod Data Extraction
+
+Create a read-only batch that:
+
+- Identifies PolicyPeriod records.
+- Uses verified entity fields.
+- Applies configurable status and effective-date filters.
+- Logs matching PolicyPeriod identifiers.
+- Tracks processed and failed records.
+
+Test B: Renewal Eligibility
+
+Create a batch that:
+
+- Identifies policies approaching renewal.
+- Uses verified PolicyCenter renewal-related entities and fields.
+- Applies configurable eligibility criteria.
+- Logs eligible and ineligible records.
+- Does not modify policy data.
+
+Do not invent missing business rules.
+
+Test C: Configurable Record Processing
+
+Create a generic batch that:
+
+- Identifies records matching configurable business conditions.
+- Supports configurable entity and filter criteria where technically supported.
+- Uses verified query and entity patterns.
+- Processes records using an explicitly approved processing strategy.
+- Handles exceptions and logs results.
+
+Do not assume arbitrary entities can be processed without verifying their compatibility.
+
+3. Evaluate Every Generated Package
+
+For each test, inspect:
+
+- Requirement interpretation.
+- Source evidence.
+- Entity and field references.
+- Architecture.
+- Gosu class hierarchy.
+- Constructor.
+- BatchProcessType.
+- checkInitialConditions().
+- doWork().
+- Record selection.
+- Query execution.
+- Bundle and transaction handling.
+- Logging.
+- Exception handling.
+- Configuration.
+- Tests.
+- Documentation.
+
+4. Verify Actual Compilation
+
+Use the existing PolicyCenter 9.0.10.20 environment.
+
+Attempt compilation for each generated implementation where safe and feasible.
+
+Distinguish:
+
+- Static validation.
+- Source reference validation.
+- Gosu compilation.
+- Unit testing.
+- Integration testing.
+- Actual PolicyCenter runtime execution.
+
+Never label a mocked test as a real integration test.
+
+5. Measure Agent Independence
+
+Determine whether the agent:
+
+- Uses retrieved source code instead of hardcoded examples.
+- Can select different batch architectures.
+- Can identify missing business requirements.
+- Can generate meaningful doWork() implementations.
+- Can reuse existing project patterns.
+- Can generate new batch requirements without modifying its own source code.
+
+6. Identify Remaining Limitations
+
+Create a capability matrix with:
+
+Capability| Result| Evidence
+Requirement understanding| | 
+Source retrieval| | 
+Architecture generation| | 
+Gosu generation| | 
+Configuration generation| | 
+Test generation| | 
+Gosu compilation| | 
+Runtime readiness| | 
+Requirement independence| | 
+
+Identify exact source files responsible for any remaining limitations.
+
+7. Fix Only Proven Defects
+
+If a defect is discovered:
+
+- Identify its root cause.
+- Fix the underlying implementation.
+- Add regression tests.
+- Preserve existing functionality.
+- Re-run affected tests.
+
+Do not introduce speculative changes.
+
+8. Final Deliverables
+
+Create:
+
+1. documentation/capability-audit.md
+2. documentation/remaining-gaps.md
+3. documentation/mission-3-plan.md
+4. Update progress.md.
+5. Update TODO.md.
+6. Update RESUME.md.
+
+The Mission 3 plan must contain only genuinely unfinished work.
+
+9. Safety
+
+- Never execute batches against live business data.
+- Never modify original PolicyCenter modules.
+- Never perform database writes.
+- Never expose credentials.
+- Never bypass security controls.
+- Use the configured VS Code execution permissions for routine commands.
+- Do not claim success without evidence.
+
+FINAL OBJECTIVE
+
+I want an evidence-based assessment of whether this agent is ready to accept arbitrary PolicyCenter batch requirements.
+
+Do not simply tell me that everything works.
+
+Test it, inspect the generated Gosu, verify compilation where possible, document failures, and identify exactly what remains before production readiness.
+
+Continue autonomously until the audit and its deliverables are complete.
