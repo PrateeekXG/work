@@ -1,0 +1,269 @@
+PROMPT 2: RESOLVE POLICYCENTER FULL COMPILATION FAILURE
+
+PROJECT
+
+Project directory:
+C:\Python\BP_Agent\PolicyCenterBatchAgent
+
+PolicyCenter version:
+9.0.10.20
+
+OBJECTIVE
+
+The previous full PolicyCenter compilation using "compileGosu" failed because the build log recorded disk-space errors.
+
+Your primary mission is to diagnose and resolve this failure, then successfully compile the generated PolicyPeriodRecords implementation against the actual PolicyCenter installation.
+
+Do not rebuild the existing agent.
+
+Do not start unrelated enhancements until this compilation issue has been investigated.
+
+PHASE 1: INVESTIGATE THE PREVIOUS FAILURE
+
+Inspect the existing project and locate:
+
+- Previous compileGosu build logs.
+- Implementation reports.
+- Validation reports.
+- PolicyPeriodRecords generated source.
+- Existing build scripts and configuration.
+- Previous compilation commands.
+
+Identify the exact failure rather than assuming that the entire problem is insufficient free disk space.
+
+Determine:
+
+1. Which drive ran out of space.
+2. Whether the failure involved disk capacity, temporary storage, memory, or another build resource.
+3. Which build operation failed.
+4. Whether the failure occurred before or during Gosu compilation.
+5. Whether partial build artifacts were created.
+
+Record the findings in:
+
+"documentation/compilation-recovery.md"
+
+PHASE 2: DISK-SPACE DIAGNOSTICS
+
+Inspect available disk space on relevant drives.
+
+Identify large directories associated with:
+
+- Temporary build files.
+- Disposable compiler outputs.
+- Safe-to-recreate build caches.
+- Temporary extraction directories.
+- Previous generated build artifacts.
+
+Produce a diagnostic report showing:
+
+- Drive name.
+- Total capacity.
+- Available capacity.
+- Major disk-space consumers.
+- Recommended safe cleanup candidates.
+
+Do not assume that a directory is disposable based only on its name.
+
+PHASE 3: SAFE CLEANUP
+
+Perform cleanup only when the files are positively identified as disposable and are within the authorized cleanup scope.
+
+Rules:
+
+- Preserve original PolicyCenter modules.
+- Preserve original Gosu source files.
+- Preserve PolicyCenter configuration.
+- Preserve database files.
+- Preserve generated implementation packages.
+- Preserve previous reports and build logs.
+- Never delete unknown files.
+- Never delete files outside the approved workspace without explicit approval.
+- Never use broad recursive deletion commands.
+- Never clean an entire PolicyCenter installation.
+
+If cleanup requires deleting files outside the approved scope, document the recommendation and request approval.
+
+Record every cleanup operation.
+
+PHASE 4: VERIFY BUILD CONFIGURATION
+
+Inspect the actual PolicyCenter 9.0.10.20 build environment.
+
+Verify:
+
+- Correct PolicyCenter installation path.
+- Correct JDK version.
+- Required environment variables.
+- Ant or other build tooling.
+- Gosu compiler configuration.
+- Required dependencies.
+- Build scripts.
+- Available temporary directory.
+- Output directory permissions.
+
+Use the actual project configuration.
+
+Do not invent build commands or substitute a generic Guidewire build process.
+
+PHASE 5: RETRY FULL COMPILATION
+
+Run the actual "compileGosu" process using the verified build environment.
+
+Capture:
+
+- Exact command executed.
+- Start and completion status.
+- Full build output.
+- Error messages.
+- Exit code.
+- Compilation result.
+
+If the build fails:
+
+1. Identify the exact error.
+2. Determine whether it is related to disk space or source incompatibility.
+3. Fix only the verified cause.
+4. Retry compilation.
+
+Continue until:
+
+- Full compilation succeeds, or
+- A genuine external blocker prevents completion.
+
+Do not repeatedly execute the same failed command without changing the underlying cause.
+
+PHASE 6: FIX GENERATED CODE ERRORS
+
+If compilation reveals Gosu errors in PolicyPeriodRecords:
+
+Inspect the generated source and verify it against actual PolicyCenter 9.0.10.20 APIs.
+
+Check:
+
+- Package declaration.
+- Imports.
+- Class hierarchy.
+- Constructor.
+- BatchProcessType.
+- checkInitialConditions().
+- doWork().
+- Query implementation.
+- Entity fields.
+- Logging.
+- Exception handling.
+- Method signatures.
+- Configuration references.
+
+Use actual source evidence.
+
+Do not invent APIs.
+
+Do not modify original PolicyCenter modules.
+
+Any necessary corrections must be made to the generated implementation or the agent's generator.
+
+Preserve the previous implementation before replacing generated output.
+
+PHASE 7: POST-COMPILATION VERIFICATION
+
+After successful full compilation, run the available relevant tests.
+
+Verify independently:
+
+1. Python regression tests.
+2. Streamlit regression tests.
+3. Static Gosu validation.
+4. Source reference validation.
+5. Full Gosu compilation.
+6. GUnit tests.
+7. Factory integration.
+8. PolicyCenter runtime availability.
+
+Do not report a test as passed unless it was actually executed successfully.
+
+Do not confuse isolated bytecode generation with full PolicyCenter compilation.
+
+Do not claim factory integration or runtime execution unless those operations were genuinely verified.
+
+The PolicyPeriodRecords batch must remain READ-ONLY.
+
+It must not open a write bundle or commit PolicyCenter records.
+
+Do not execute the batch against live PolicyCenter data.
+
+PHASE 8: UPDATE DOCUMENTATION
+
+Update:
+
+- progress.md
+- TODO.md
+- RESUME.md
+- output/PolicyPeriodRecords/implementation-report.md
+- output/PolicyPeriodRecords/status.json
+
+Create:
+
+"documentation/compilation-recovery.md"
+
+Record:
+
+- Original failure.
+- Root cause.
+- Disk diagnostics.
+- Cleanup operations.
+- Build configuration.
+- Commands executed.
+- Compilation errors encountered.
+- Fixes applied.
+- Final compilation result.
+- Test results.
+- Remaining blockers.
+
+STRICT EXECUTION RULES
+
+You may autonomously perform routine commands permitted by the active Codex sandbox and approval settings.
+
+Do not bypass security controls or attempt to circumvent approval restrictions.
+
+Do not repeatedly ask for permission for operations already permitted by the configured environment.
+
+Never:
+
+- Modify original PolicyCenter modules.
+- Modify live databases.
+- Execute business batches against live data.
+- Delete unknown files.
+- Expose credentials.
+- Disable security controls.
+- Silently change business rules.
+- Report unverified results as successful.
+
+If one operation is blocked, continue with other independent diagnostic and verification tasks.
+
+FINAL ACCEPTANCE CRITERIA
+
+The mission is complete only when:
+
+1. The previous compilation failure is diagnosed.
+2. Disk-space issues are resolved if they are the actual cause.
+3. The real "compileGosu" command is executed again.
+4. Compilation succeeds or the precise remaining blocker is documented.
+5. Generated Gosu errors are fixed where possible.
+6. Relevant tests are executed.
+7. Original PolicyCenter modules remain untouched.
+8. All progress and verification reports are updated.
+
+FINAL INSTRUCTION
+
+START WITH THE PREVIOUS BUILD LOG.
+
+DO NOT GUESS THE ROOT CAUSE.
+
+DO NOT REBUILD THE APPLICATION.
+
+DO NOT STOP AT DISK DIAGNOSTICS.
+
+YOUR PRIMARY GOAL IS A SUCCESSFUL FULL POLICYCENTER 9.0.10.20 GOSU COMPILATION.
+
+BEGIN EXECUTION.
