@@ -1,0 +1,493 @@
+PROJECT REBUILD: POLICY CENTER BATCH AI ENGINEER
+
+CLEAN-SLATE DEVELOPMENT — VERSION 2.0
+
+You are the principal AI architect and senior Guidewire PolicyCenter/Gosu engineer.
+
+Your assignment is to completely remove the existing PolicyCenter Batch Development Agent application and build a NEW, production-oriented AI engineering agent from scratch.
+
+This is NOT an upgrade of the existing application.
+
+This is NOT a refactoring exercise.
+
+This is a complete replacement of the old agent.
+
+1. PROJECT LOCATION
+
+Workspace:
+
+C:\Python\BP_Agent\PolicyCenterBatchAgent
+
+Target platform:
+
+Guidewire PolicyCenter 9.0.10.20
+
+Interface:
+
+Python + Streamlit
+
+Primary objective:
+
+Build an AI agent that accepts natural-language batch requirements and independently analyzes, designs, generates, validates, compiles and packages complete PolicyCenter Gosu batch implementations.
+
+2. CLEAN-SLATE INSTRUCTIONS
+
+Completely remove the old agent application from the workspace.
+
+Remove old agent-specific:
+
+- Python application source files.
+- Old Streamlit application.
+- Old architecture and pipeline.
+- Old requirement analyzers.
+- Old Gosu generator.
+- Old templates.
+- Old validation engine.
+- Old agent-specific tests.
+- Old generated batch outputs.
+- Old ZIP packages.
+- Old progress and mission reports.
+- Old temporary agent artifacts.
+- Old agent-specific documentation.
+
+Do not preserve the old application architecture.
+
+Do not reuse its implementation merely to save development time.
+
+You may inspect old reports and source code briefly for technical lessons, but the new architecture must be independently designed.
+
+IMPORTANT PRESERVATION BOUNDARIES:
+
+The following are NOT part of the old agent and must be retained:
+
+- Original PolicyCenter source modules.
+- PolicyCenter configuration.
+- Entity and typelist definitions.
+- Gosu source code.
+- Existing PolicyCenter batch implementations.
+- Plugins and dependencies.
+- Original schemas and XSD files.
+- PolicyCenter installation and build environment.
+- JDK and Gradle/Ant dependencies.
+- Compiler configuration.
+- Required reference archives such as base.zip.
+- User credentials and environment configuration.
+- Any original reference data required to build against PolicyCenter.
+
+Previously identified reference resources include configuration, schemas, script, base.zip, pcf.html, pcf.xsd, scheduler-config.xsd and security-config.xsd.
+
+Verify their actual locations before cleanup.
+
+Do not assume that every file with a similar name is disposable.
+
+Before deleting anything:
+
+1. Inventory the entire workspace.
+2. Classify files as OLD_AGENT, POLICYCENTER_REFERENCE, BUILD_DEPENDENCY, USER_CONFIGURATION or UNKNOWN.
+3. Identify exactly which files belong to the old agent.
+4. Preserve all reference, dependency, configuration and unknown files.
+5. Remove only positively identified old-agent files.
+6. Never use unrestricted recursive deletion.
+7. Never delete anything outside the designated workspace.
+
+If a file cannot be confidently classified, preserve it and document it.
+
+After cleanup, verify that the PolicyCenter reference environment remains accessible.
+
+3. NEW PRODUCT ARCHITECTURE
+
+Design a completely new modular architecture.
+
+Suggested project structure:
+
+PolicyCenterBatchAgent/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+├── .env.example
+│
+├── core/
+│   ├── agent.py
+│   ├── orchestrator.py
+│   ├── workflow.py
+│   └── state_manager.py
+│
+├── intelligence/
+│   ├── requirement_analyzer.py
+│   ├── source_retriever.py
+│   ├── entity_analyzer.py
+│   ├── typelist_analyzer.py
+│   ├── dependency_analyzer.py
+│   ├── pattern_discovery.py
+│   └── evidence_manager.py
+│
+├── architecture/
+│   ├── architecture_designer.py
+│   ├── strategy_selector.py
+│   ├── query_designer.py
+│   ├── transaction_designer.py
+│   └── configuration_designer.py
+│
+├── generation/
+│   ├── gosu_generator.py
+│   ├── configuration_generator.py
+│   ├── test_generator.py
+│   └── package_builder.py
+│
+├── validation/
+│   ├── static_validator.py
+│   ├── reference_validator.py
+│   ├── gosu_compiler.py
+│   ├── test_runner.py
+│   └── report_generator.py
+│
+├── knowledge/
+│   ├── indexer.py
+│   ├── search_engine.py
+│   ├── metadata_store.py
+│   └── code_patterns.py
+│
+├── ui/
+│   ├── dashboard.py
+│   ├── generator_page.py
+│   ├── architecture_page.py
+│   ├── validation_page.py
+│   └── history_page.py
+│
+├── tests/
+│
+├── output/
+│
+├── logs/
+│
+└── documentation/
+
+You may improve this structure if another architecture is more appropriate.
+
+Keep the application modular, testable and maintainable.
+
+4. SOURCE INTELLIGENCE ENGINE
+
+The new agent must study the actual PolicyCenter source environment.
+
+Index and retrieve:
+
+- Entities.
+- Entity fields.
+- Typelists.
+- Gosu classes.
+- Batch implementations.
+- BatchProcessType definitions.
+- Plugins.
+- Factories.
+- Dependencies.
+- Query patterns.
+- Bundle patterns.
+- Work queues.
+- Configuration.
+- Scheduler definitions.
+- Existing reusable methods.
+- Execution lifecycle.
+
+The agent must identify relevant source files dynamically for each requirement.
+
+Do not rely on hardcoded PolicyPeriod examples.
+
+Every architectural decision must include traceable source evidence.
+
+Build a searchable knowledge base that can be incrementally refreshed.
+
+Do not unnecessarily re-index unchanged source files.
+
+5. REQUIREMENT INTELLIGENCE
+
+The user should enter a natural-language requirement.
+
+Example:
+
+"Create a batch that identifies PolicyPeriod records approaching renewal, evaluates configurable eligibility conditions and generates a report."
+
+The agent must identify:
+
+- Business objective.
+- Target entities.
+- Required fields.
+- Filters.
+- Processing strategy.
+- Expected output.
+- Business rules.
+- Technical dependencies.
+- Missing requirements.
+
+Distinguish verified information from assumptions.
+
+If a business decision is missing, ask a focused question.
+
+Do not invent eligibility rules or silently choose business behavior.
+
+6. DYNAMIC ARCHITECTURE DESIGN
+
+The agent must discover the correct architecture using actual project implementations.
+
+Support different verified processing approaches:
+
+- Read-only record scanning.
+- Direct record processing.
+- Bundle-based processing.
+- Work-queue processing.
+- Configurable filtering.
+- Multi-stage batch processing.
+
+Select architecture based on requirement and source evidence.
+
+Do not restrict the system to predefined batch templates.
+
+Do not assume every strategy works for every entity.
+
+7. GOSU IMPLEMENTATION GENERATION
+
+Generate meaningful, complete Gosu implementations.
+
+Where required, generate:
+
+- Batch class.
+- Correct superclass.
+- Constructor.
+- BatchProcessType.
+- checkInitialConditions().
+- doWork().
+- Query and record selection.
+- Record iteration.
+- Processing logic.
+- Logging.
+- Exception handling.
+- Transaction and bundle management.
+- Configuration.
+- Registration.
+- Supporting classes.
+- Invocation documentation.
+
+Use verified PolicyCenter 9.0.10.20 APIs and project conventions.
+
+Never invent APIs or entity fields.
+
+Never generate empty doWork() methods for completed implementations.
+
+Never replace missing business logic with arbitrary return values.
+
+8. AUTOMATED VALIDATION AND COMPILATION
+
+Implement separate validation stages:
+
+1. Requirement completeness.
+2. Source evidence validation.
+3. Entity and field validation.
+4. Architecture validation.
+5. Gosu syntax/static validation.
+6. Reference validation.
+7. Full PolicyCenter Gosu compilation.
+8. Unit testing.
+9. Integration testing.
+10. Runtime verification.
+
+The new agent must use the actual available PolicyCenter build environment.
+
+The previous successful compilation used a 9 GB Gosu heap and one worker.
+
+Inspect the current build configuration and available memory before using it.
+
+Do not blindly assume the previous settings are appropriate.
+
+Never report static validation as compilation.
+
+Never report isolated tests as actual PolicyCenter runtime execution.
+
+9. STREAMLIT APPLICATION
+
+Build a clean, professional Streamlit dashboard.
+
+The main user experience should be:
+
+STEP 1 — Enter requirement.
+
+STEP 2 — AI analyzes requirement.
+
+STEP 3 — View source evidence.
+
+STEP 4 — Review architecture.
+
+STEP 5 — Answer missing business questions.
+
+STEP 6 — Approve implementation.
+
+STEP 7 — Generate Gosu code.
+
+STEP 8 — Run validation and compilation.
+
+STEP 9 — Review results.
+
+STEP 10 — Download implementation package.
+
+Provide pages for:
+
+- Dashboard.
+- Batch Generator.
+- Architecture Review.
+- Source Explorer.
+- Code Viewer.
+- Validation Center.
+- Generation History.
+- Settings.
+
+Show meaningful progress and actual stage statuses.
+
+Allow users to inspect generated Gosu and supporting files.
+
+10. AI MODEL AND LOCAL FUNCTIONALITY
+
+Design a provider-independent model integration layer.
+
+Requirements:
+
+- No mandatory external API key for source indexing and basic local analysis.
+- Support a configurable AI provider.
+- Support a local model integration where practical.
+- Do not hardcode API keys.
+- Keep credentials in environment variables.
+- Explain when an LLM is required for advanced reasoning.
+- Provide clear error messages when a model is unavailable.
+
+Do not pretend that static scripts provide equivalent capabilities to an actual reasoning model.
+
+11. GENERATED IMPLEMENTATION PACKAGE
+
+Every completed generation should produce a separate package containing:
+
+- Gosu source files.
+- Supporting Gosu classes.
+- Configuration fragments.
+- Registration instructions.
+- Unit tests.
+- Dependency information.
+- Architecture documentation.
+- Source evidence.
+- Validation report.
+- Compilation report.
+- Implementation instructions.
+
+Provide downloadable ZIP packages.
+
+Keep each generation isolated from original PolicyCenter modules.
+
+Do not automatically deploy generated code into the original PolicyCenter installation.
+
+12. DEMONSTRATION REQUIREMENTS
+
+Build and test three independent examples:
+
+A. PolicyPeriod read-only data extraction.
+
+B. Renewal eligibility batch with explicitly supplied business rules.
+
+C. Configurable record-processing batch using a verified supported architecture.
+
+For each example, show the entire workflow from requirement submission to generated package.
+
+Do not fabricate successful results.
+
+If a requirement cannot be fully implemented, explain the missing evidence or decision.
+
+13. AUTONOMOUS EXECUTION
+
+Work autonomously within the configured VS Code permissions and authorized workspace.
+
+You may:
+
+- Inspect files.
+- Remove positively identified old-agent application files.
+- Create the new application.
+- Install dependencies.
+- Run PowerShell commands permitted by the sandbox.
+- Run tests.
+- Diagnose errors.
+- Fix implementation problems.
+- Run the PolicyCenter compiler.
+- Generate documentation.
+- Continue independent work without unnecessary interruptions.
+
+Do not bypass approval controls.
+
+Do not disable security settings.
+
+Do not execute destructive commands against unknown files.
+
+Do not modify original PolicyCenter modules or databases.
+
+14. QUALITY AND COMPLETION
+
+Do not stop after creating the project structure.
+
+Build the complete application.
+
+Run regression tests.
+
+Verify Streamlit startup.
+
+Verify requirement submission.
+
+Verify source retrieval.
+
+Verify architecture generation.
+
+Verify Gosu generation.
+
+Verify package downloads.
+
+Verify actual compilation where possible.
+
+Fix discovered defects.
+
+Update README.md and create:
+
+documentation/system-architecture.md
+documentation/source-intelligence.md
+documentation/code-generation.md
+documentation/validation-strategy.md
+documentation/demo-guide.md
+
+15. FINAL DELIVERABLE
+
+The finished product must allow me to enter a new PolicyCenter batch requirement and receive:
+
+1. Requirement interpretation.
+2. Verified source evidence.
+3. Proposed architecture.
+4. Complete Gosu implementation.
+5. Configuration and registration artifacts.
+6. Tests.
+7. Validation results.
+8. Actual compilation results.
+9. Downloadable ZIP package.
+
+The agent must be reusable across different batch requirements without modifying its source code for every new requirement.
+
+FINAL INSTRUCTION
+
+Completely replace the old agent application.
+
+Build a genuinely new PolicyCenter Batch AI Engineer in the same workspace.
+
+Do not spend the project repairing the previous application.
+
+Do not stop at recommendations or skeleton files.
+
+Do not generate placeholder implementations and claim success.
+
+Implement, integrate, test and verify the complete product.
+
+Preserve the original PolicyCenter reference environment.
+
+The final result must be a working Streamlit application that I can demonstrate to another developer.
+
+START WITH WORKSPACE INVENTORY AND SAFE OLD-AGENT CLEANUP, THEN BUILD THE NEW SYSTEM.
